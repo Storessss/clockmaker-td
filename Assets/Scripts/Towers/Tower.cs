@@ -1,0 +1,67 @@
+using UnityEditor;
+using UnityEngine;
+
+public class Tower : MonoBehaviour
+{
+    [Header("References")]
+    [SerializeField] LineRenderer lr;
+
+    [Header("Attributes")]
+    [SerializeField] float range;
+    [SerializeField] int rangeRingSubdivisions = 10;
+    [SerializeField] int damage;
+    [SerializeField] float fireRate;
+    [SerializeField] int health;
+
+    void Update()
+    {
+        DrawRange();
+    }
+
+    public void TakeDamage(int damage)
+    {
+        health -= damage;
+        if (health <= 0)
+        {
+            Die();
+        }
+    }
+
+    void Die()
+    {
+        Destroy(gameObject);
+    }
+
+    // Codice per disegnare l'anello dell'area di azione
+    // Questo funziona solo nell'editor
+    void OnDrawGizmosSelected()
+    {
+        Handles.color = Color.black;
+        Handles.DrawWireDisc(transform.position, transform.forward, range);
+    }
+
+    // Questo lo disegna nel gioco usando un line renderer
+    // Il codice serve a impostare un numero di punti in un cerchio
+    // Poi il line renderer connette quei punti
+    void DrawRange()
+    {
+        float angleStep = 2f * Mathf.PI / rangeRingSubdivisions;
+
+        lr.positionCount = rangeRingSubdivisions;
+
+        for (int i = 0; i < rangeRingSubdivisions; i++)
+        {
+            float angle = angleStep * i;
+
+            float xPosition = range * Mathf.Cos(angle);
+            float yPosition = range * Mathf.Sin(angle);
+
+            Vector2 pointInRing = new Vector2(
+                transform.position.x + xPosition, 
+                transform.position.y + yPosition
+                );
+
+            lr.SetPosition(i, pointInRing);
+        }
+    }
+}
