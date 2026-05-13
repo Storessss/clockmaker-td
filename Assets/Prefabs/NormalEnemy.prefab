@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 6378766619462477922}
   - component: {fileID: 1189877219014424500}
   - component: {fileID: 3616037654074293257}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: NormalEnemy
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -167,3 +167,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rb: {fileID: 6378766619462477922}
   moveSpeed: 2
+  health: 100
