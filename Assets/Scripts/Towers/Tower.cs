@@ -5,15 +5,16 @@ public class Tower : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] LineRenderer lr;
+    [SerializeField] protected LayerMask enemyMask;
 
     [Header("Attributes")]
-    [SerializeField] float range;
+    [SerializeField] protected float range;
     [SerializeField] int rangeRingSubdivisions = 10;
     [SerializeField] int damage;
-    [SerializeField] float fireRate;
+    [SerializeField] protected float fireRate;
     [SerializeField] int health;
 
-    void Update()
+    protected void Update()
     {
         DrawRange();
     }
