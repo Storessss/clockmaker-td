@@ -14,7 +14,6 @@ public class WaveManager : MonoBehaviour
     [SerializeField] float timeBetweenWaves = 5f;
     [SerializeField] float difficultyScalingFactor = 0.75f;
 
-    int currentWave;
     int enemiesToSpawn;
     bool isSpawning;
 
@@ -22,7 +21,7 @@ public class WaveManager : MonoBehaviour
     {
         isSpawning = true;
         yield return new WaitForSeconds(timeBetweenWaves);
-        currentWave += 1;
+        LevelManager.main.currentWave += 1;
         IncreaseDifficulty();
         for (int i = 0; i < enemiesToSpawn; i++)
         {
@@ -42,6 +41,7 @@ public class WaveManager : MonoBehaviour
     {
         if (!isSpawning && LevelManager.main.enemiesAlive <= 0)
         {
+            LevelManager.main.money += 100;
             StartCoroutine(StartWave());
         }
     }
@@ -58,7 +58,7 @@ public class WaveManager : MonoBehaviour
     void IncreaseDifficulty()
     {
         enemiesToSpawn = Mathf.RoundToInt(baseEnemies * Mathf.Pow(
-            currentWave, 
+            LevelManager.main.currentWave, 
             difficultyScalingFactor
             ));
     }

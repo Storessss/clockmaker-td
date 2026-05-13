@@ -43,13 +43,13 @@ public class Enemy : MonoBehaviour
 
     void DamageBase()
     {
-        Debug.Log("Base damaged!");
+        LevelManager.main.health -= 1;
         Destroy(gameObject);
     }
 
     void Die()
     {
-        
+        LevelManager.main.money += 5;
     }
 
     void OnDestroy()
