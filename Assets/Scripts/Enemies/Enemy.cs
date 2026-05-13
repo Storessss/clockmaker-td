@@ -1,3 +1,4 @@
+using System.IO;
 using UnityEngine;
 
 public class Enemy : MonoBehaviour
@@ -26,7 +27,10 @@ public class Enemy : MonoBehaviour
                 DamageBase();
                 return;
             }
-            target = LevelManager.main.path[pathIndex];
+            else
+            {    
+                target = LevelManager.main.path[pathIndex];
+            }
         }
     }
 
@@ -40,5 +44,15 @@ public class Enemy : MonoBehaviour
     {
         Debug.Log("Base damaged!");
         Destroy(gameObject);
+    }
+
+    void Die()
+    {
+        
+    }
+
+    void OnDestroy()
+    {
+        LevelManager.main.enemiesAlive -= 1;
     }
 }
