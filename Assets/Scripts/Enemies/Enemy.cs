@@ -8,6 +8,7 @@ public class Enemy : MonoBehaviour
 
     [Header("Attributes")]
     [SerializeField] float moveSpeed = 2f;
+    [SerializeField] int health = 100;
 
     Transform target;
     int pathIndex;
@@ -47,9 +48,19 @@ public class Enemy : MonoBehaviour
         Destroy(gameObject);
     }
 
+    public void TakeDamage(int damage)
+    {
+        health -= damage;
+        if (health <= 0)
+        {
+            Die();
+        }
+    }
+
     void Die()
     {
         LevelManager.main.money += 5;
+        Destroy(gameObject);
     }
 
     void OnDestroy()

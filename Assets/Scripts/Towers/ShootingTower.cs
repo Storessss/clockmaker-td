@@ -1,4 +1,5 @@
 using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class ShootingTower : Tower
@@ -7,6 +8,7 @@ public class ShootingTower : Tower
     [SerializeField] GameObject bulletPrefab;
 
     Transform target;
+    bool isShooting;
 
     void FindTarget()
     {
@@ -25,22 +27,26 @@ public class ShootingTower : Tower
     new void Update()
     {
         base.Update();
-
         if (target == null)
         {
             FindTarget();
-            Shoot();
+        }
+        else if (!isShooting)
+        {
+            StartCoroutine(Shoot());
         }
     }
 
     IEnumerator Shoot()
     {
+        isShooting = true;
         yield return new WaitForSeconds(fireRate);
-        GameObject bullet = Instantiate(bulletPrefab);
-        bullet.GetComponent<Bullet>.SetTarget(target);
-        if (target != null)
-        {
-            Shoot();
-        }
+        GameObject bullet = Instantiate(
+            bulletPrefab, 
+            transform.position, 
+            Quaternion.identity
+        );
+        bullet.GetComponent<Bullet>().Init(target, damage);
+        isShooting = false;
     }
 }

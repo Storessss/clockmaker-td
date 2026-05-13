@@ -10,7 +10,7 @@ public class Tower : MonoBehaviour
     [Header("Attributes")]
     [SerializeField] protected float range;
     [SerializeField] int rangeRingSubdivisions = 10;
-    [SerializeField] int damage;
+    [SerializeField] protected int damage;
     [SerializeField] protected float fireRate;
     [SerializeField] int health;
 
