@@ -21,6 +21,7 @@ public class Enemy : MonoBehaviour
     {
         if (Vector2.Distance(target.position, transform.position) <= 0.1f)
         {
+            transform.position = target.position;
             pathIndex += 1;
             if (pathIndex >= LevelManager.main.path.Length)
             {
