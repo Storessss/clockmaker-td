@@ -6,22 +6,41 @@ public class ShootingTower : Tower
 {
     [Header("References")]
     [SerializeField] GameObject bulletPrefab;
+    [SerializeField] GameObject shootingPoint;
 
-    Transform target;
+    [HideInInspector] public Transform target;
     bool isShooting;
 
     void FindTarget()
     {
-        RaycastHit2D[] hits = Physics2D.CircleCastAll(
+        RaycastHit2D[] hits = RangeRaycast();
+        if (hits.Length > 0)
+        {
+            target = hits[0].transform;
+        }
+    }
+
+    bool TargetInRange()
+    {
+        RaycastHit2D[] hits = RangeRaycast();
+        for (int i = 0; i < hits.Length; i++)
+        {
+            if (target.transform == hits[i].transform)
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    RaycastHit2D[] RangeRaycast()
+    {
+        return Physics2D.CircleCastAll(
             transform.position, 
             range, 
             (Vector2)transform.position, 
             0f, 
             enemyMask);
-        if (hits.Length > 0)
-        {
-            target = hits[0].transform;
-        }
     }
 
     new void Update()
@@ -33,7 +52,14 @@ public class ShootingTower : Tower
         }
         else if (!isShooting)
         {
-            StartCoroutine(Shoot());
+            if (TargetInRange())
+            {
+                StartCoroutine(Shoot());
+            }
+            else
+            {
+                target = null;
+            }
         }
     }
 
@@ -43,7 +69,7 @@ public class ShootingTower : Tower
         yield return new WaitForSeconds(fireRate);
         GameObject bullet = Instantiate(
             bulletPrefab, 
-            transform.position, 
+            shootingPoint.transform.position, 
             Quaternion.identity
         );
         bullet.GetComponent<Bullet>().Init(target, damage);

@@ -1,10 +1,15 @@
+using System.Collections;
 using System.IO;
 using UnityEngine;
+using UnityEngine.U2D.Animation;
 
 public class Enemy : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] Rigidbody2D rb;
+    [SerializeField] SpriteRenderer sr;
+    [SerializeField] Material flashMaterial;
+    [SerializeField] Material defaultMaterial;
 
     [Header("Attributes")]
     [SerializeField] float moveSpeed = 2f;
@@ -51,6 +56,8 @@ public class Enemy : MonoBehaviour
     public void TakeDamage(int damage)
     {
         health -= damage;
+        sr.material = flashMaterial;
+        StartCoroutine(StopFlash());
         if (health <= 0)
         {
             Die();
@@ -66,5 +73,11 @@ public class Enemy : MonoBehaviour
     void OnDestroy()
     {
         LevelManager.main.enemiesAlive -= 1;
+    }
+
+    IEnumerator StopFlash()
+    {
+        yield return new WaitForSeconds(0.05f);
+        sr.material = defaultMaterial;
     }
 }
