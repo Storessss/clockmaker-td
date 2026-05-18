@@ -5,16 +5,30 @@ using UnityEngine.EventSystems;
 public class Tower : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
     [Header("References")]
+    [SerializeField] TowerData data;
     [SerializeField] protected SpriteRenderer sr;
     [SerializeField] LineRenderer lr;
     [SerializeField] protected LayerMask enemyMask;
 
-    [Header("Attributes")]
-    [SerializeField] protected float range;
-    [SerializeField] int rangeRingSubdivisions = 10;
-    [SerializeField] protected int damage;
-    [SerializeField] protected float fireRate;
-    [SerializeField] int health;
+    protected float range;
+    protected int damage;
+    protected float fireRate;
+    int health;
+
+    int rangeRingSubdivisions = 30;
+
+    protected void Start()
+    {
+        Init();
+    }
+
+    void Init()
+    {
+        range = data.range;
+        damage = data.damage;
+        fireRate = data.fireRate;
+        health = data.health;
+    }
 
     protected void Update()
     {

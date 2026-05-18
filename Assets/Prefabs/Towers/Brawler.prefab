@@ -243,16 +243,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c5bc7ead86cacef4e84b3efbb93e2622, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  data: {fileID: 11400000, guid: 028528b0e10673e469da53112f7b6fb5, type: 2}
   sr: {fileID: 1010734324046708488}
   lr: {fileID: 5667718085528515611}
   enemyMask:
     serializedVersion: 2
     m_Bits: 64
-  range: 3.5
-  rangeRingSubdivisions: 25
-  damage: 20
-  fireRate: 0.35
-  health: 100
   bulletPrefab: {fileID: 1101969738466917751, guid: b681f7527227b70429e17019e8d99f0e, type: 3}
   shootingPoint: {fileID: 3651660704765826290}
   target: {fileID: 0}

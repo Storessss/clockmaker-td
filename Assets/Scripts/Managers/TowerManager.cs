@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Tilemaps;
@@ -15,6 +16,7 @@ public class TowerManager : MonoBehaviour
     bool tileIsValid;
 
     InputAction clickAction;
+    List<Vector3Int> usedTiles = new List<Vector3Int>();
 
     void Start()
     {
@@ -30,7 +32,8 @@ public class TowerManager : MonoBehaviour
         {
             ClearHighlight();
             gridPosition = newGridPositon;
-            if (plotTilemap.GetTile(gridPosition) != null)
+            if (plotTilemap.GetTile(gridPosition) != null &&
+            !usedTiles.Contains(gridPosition))
             {
                 tileIsValid = true;
                 HighlightPlot(gridPosition);
@@ -40,9 +43,11 @@ public class TowerManager : MonoBehaviour
                 tileIsValid = false;
             }
         }
-        if (clickAction.IsPressed() && tileIsValid)
+        if (clickAction.IsPressed() && tileIsValid && 
+        !usedTiles.Contains(gridPosition))
         {
             PlaceTower(gridPosition);
+            usedTiles.Add(gridPosition);
         }
     }
 

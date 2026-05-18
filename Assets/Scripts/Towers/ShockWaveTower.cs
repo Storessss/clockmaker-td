@@ -14,6 +14,7 @@ public class ShockwaveTower : Tower
 
     void Start()
     {
+        base.Start();
         defaultSprite = sr.sprite;
     }
 

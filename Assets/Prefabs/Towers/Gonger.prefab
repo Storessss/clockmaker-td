@@ -98,16 +98,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 473d7920dbc7b6a4ba96f6a29ad670fb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  data: {fileID: 11400000, guid: 00c2cbdc8cd57d8458d8145a2aad8ee8, type: 2}
   sr: {fileID: 5310062154931120387}
   lr: {fileID: 653091728484000272}
   enemyMask:
     serializedVersion: 2
     m_Bits: 64
-  range: 1.5
-  rangeRingSubdivisions: 25
-  damage: 100
-  fireRate: 4
-  health: 100
   shockwavePrefab: {fileID: 6133664498605149233, guid: 49b6123a72f5b514da230276d3ba75b9, type: 3}
   attackSprite: {fileID: -3868974134008540754, guid: f571dd5992097324a9f8bf7f7ff25a59, type: 3}
 --- !u!212 &5310062154931120387 stripped

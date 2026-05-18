@@ -132,16 +132,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c5bc7ead86cacef4e84b3efbb93e2622, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  data: {fileID: 11400000, guid: a35161a69787ee14d8cf84df9ea82ca5, type: 2}
   sr: {fileID: 9201019058309566792}
   lr: {fileID: 4544563063776795227}
   enemyMask:
     serializedVersion: 2
     m_Bits: 64
-  range: 10
-  rangeRingSubdivisions: 25
-  damage: 5
-  fireRate: 0.4
-  health: 100
   bulletPrefab: {fileID: 8341287663303713833, guid: 68749140feaf733419474fdc92b361bc, type: 3}
   shootingPoint: {fileID: 1309112311445036191}
   target: {fileID: 0}
