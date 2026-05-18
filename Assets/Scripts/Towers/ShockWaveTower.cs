@@ -39,12 +39,13 @@ public class ShockwaveTower : Tower
     IEnumerator Shockwave()
     {
         isAttacking = true;
-        sr.sprite = attackSprite;
         yield return new WaitForSeconds(fireRate);
+        sr.sprite = attackSprite;
         DamageEnemies();
         Instantiate(shockwavePrefab, transform.position, Quaternion.identity);
-        sr.sprite = defaultSprite;
         isAttacking = false;
+        yield return new WaitForSeconds(0.5f);
+        sr.sprite = defaultSprite;
     }
 
     void DamageEnemies()

@@ -27,6 +27,10 @@ public class Bullet : MonoBehaviour
 
             RotateTowardsTarget();
         }
+        if (direction == Vector2.zero)
+        {
+            direction = Vector2.up;
+        }
         rb.linearVelocity = direction * moveSpeed;
     }
 
@@ -43,8 +47,8 @@ public class Bullet : MonoBehaviour
             if (collision.CompareTag("Enemy"))
             {
                 collision.GetComponent<Enemy>().TakeDamage(damage);
+                Destroy(gameObject);
             }
-            Destroy(gameObject);
         // }
     }
 

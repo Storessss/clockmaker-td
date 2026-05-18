@@ -1,7 +1,8 @@
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
-public class Tower : MonoBehaviour
+public class Tower : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
     [Header("References")]
     [SerializeField] protected SpriteRenderer sr;
@@ -75,5 +76,15 @@ public class Tower : MonoBehaviour
             (Vector2)transform.position, 
             0f, 
             enemyMask);
+    }
+
+    public void OnPointerEnter(PointerEventData eventData)
+    {
+        lr.enabled = true;
+    }
+
+    public void OnPointerExit(PointerEventData eventData)
+    {
+        lr.enabled = false;
     }
 }
