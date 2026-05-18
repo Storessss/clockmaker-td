@@ -15,8 +15,8 @@ MonoBehaviour:
   prefab: {fileID: 5270555069546835339, guid: cf10917e26189504fbb75a734863c176, type: 3}
   image: {fileID: 2947047711362013255, guid: 3f10d7637d359d246b6788d75a47babe, type: 3}
   towerName: Brawler
-  description: The brawler is a medium range, avarage fire rate, avarage damage jack
-    of all trades tower
+  description: The Brawler is a medium range, avarage fire rate, avarage damage jack
+    of all trades tower.
   cost: 300
   damage: 10
   fireRate: 0.35

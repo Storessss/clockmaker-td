@@ -12,13 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4bbc711053431e843a4c4ddb599098e6, type: 3}
   m_Name: Gonger
   m_EditorClassIdentifier: 
-  prefab: {fileID: 0}
-  image: {fileID: 0}
-  towerName: 
-  description: 
-  cost: 0
-  damage: 0
-  fireRate: 0
-  range: 0
-  health: 0
-  type: 
+  prefab: {fileID: 1050250273371077504, guid: 163aa559acc4afb47b7a81c7879d5525, type: 3}
+  image: {fileID: 4564431224070536179, guid: d9bad7af4b9b38b4380aef85b913d343, type: 3}
+  towerName: Gonger
+  description: The Gonger is a very short range, slow fire rate, high damaging, area
+    attack tower. Best placed on turns and path bends.
+  cost: 500
+  damage: 50
+  fireRate: 5
+  range: 2
+  health: 300
+  type: Area damage

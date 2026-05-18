@@ -12,13 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4bbc711053431e843a4c4ddb599098e6, type: 3}
   m_Name: Seeker
   m_EditorClassIdentifier: 
-  prefab: {fileID: 0}
-  image: {fileID: 0}
-  towerName: 
-  description: 
-  cost: 0
-  damage: 0
-  fireRate: 0
-  range: 0
-  health: 0
-  type: 
+  prefab: {fileID: 4076472894618862539, guid: 01b61a8f38e2a5a4e9dc60e610f15000, type: 3}
+  image: {fileID: 6250174273984223737, guid: ea9cdab3222bc5c4d91d70c6af0b26ba, type: 3}
+  towerName: Seeker
+  description: The Seeker is a very wide range but low damaging tower. Because of
+    its low health it is best placed in the backline.
+  cost: 350
+  damage: 5
+  fireRate: 0.4
+  range: 10
+  health: 20
+  type: Single target
