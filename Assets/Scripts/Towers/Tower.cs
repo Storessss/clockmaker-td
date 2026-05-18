@@ -4,6 +4,7 @@ using UnityEngine;
 public class Tower : MonoBehaviour
 {
     [Header("References")]
+    [SerializeField] protected SpriteRenderer sr;
     [SerializeField] LineRenderer lr;
     [SerializeField] protected LayerMask enemyMask;
 
@@ -64,5 +65,15 @@ public class Tower : MonoBehaviour
 
             lr.SetPosition(i, pointInRing);
         }
+    }
+
+    protected RaycastHit2D[] RangeRaycast()
+    {
+        return Physics2D.CircleCastAll(
+            transform.position, 
+            range, 
+            (Vector2)transform.position, 
+            0f, 
+            enemyMask);
     }
 }

@@ -33,16 +33,6 @@ public class ShootingTower : Tower
         return false;
     }
 
-    RaycastHit2D[] RangeRaycast()
-    {
-        return Physics2D.CircleCastAll(
-            transform.position, 
-            range, 
-            (Vector2)transform.position, 
-            0f, 
-            enemyMask);
-    }
-
     new void Update()
     {
         base.Update();
