@@ -15,7 +15,6 @@ public class TowerManager : MonoBehaviour
     bool tileIsValid;
 
     InputAction clickAction;
-    List<Vector3Int> usedTiles = new List<Vector3Int>();
 
     void Start()
     {
@@ -32,7 +31,7 @@ public class TowerManager : MonoBehaviour
             ClearHighlight();
             gridPosition = newGridPositon;
             if (plotTilemap.GetTile(gridPosition) != null &&
-            !usedTiles.Contains(gridPosition))
+            !LevelManager.main.usedTiles.Contains(gridPosition))
             {
                 tileIsValid = true;
                 HighlightPlot(gridPosition);
@@ -43,7 +42,7 @@ public class TowerManager : MonoBehaviour
             }
         }
         if (clickAction.IsPressed() && tileIsValid && 
-        !usedTiles.Contains(gridPosition))
+        !LevelManager.main.usedTiles.Contains(gridPosition))
         {
             PlaceTower(gridPosition);
         }
@@ -55,14 +54,17 @@ public class TowerManager : MonoBehaviour
         {
             if (LevelManager.main.money >= LevelManager.main.towerToPlace.cost)
             {    
-                usedTiles.Add(gridPosition);
+                LevelManager.main.usedTiles.Add(gridPosition);
                 LevelManager.main.money -= LevelManager.main.towerToPlace.cost;
 
                 Vector3 worldPos = plotTilemap.CellToWorld(position);
                 worldPos += new Vector3(0.5f, 0.5f, 0); 
                 
-                Instantiate(LevelManager.main.towerToPlace.prefab, 
-                worldPos, Quaternion.identity);
+                GameObject tower = Instantiate(
+                    LevelManager.main.towerToPlace.prefab, 
+                    worldPos, Quaternion.identity);
+
+                tower.GetComponent<Tower>().Init(gridPosition);
                 
                 ClearHighlight(); 
                 tileIsValid = false;

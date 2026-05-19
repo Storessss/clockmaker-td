@@ -14,7 +14,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4905575190701864833, guid: aeb1246bed2d71b4b9a079bc607aac51, type: 3}
       propertyPath: health
-      value: 60
+      value: 40
       objectReference: {fileID: 0}
     - target: {fileID: 4905575190701864833, guid: aeb1246bed2d71b4b9a079bc607aac51, type: 3}
       propertyPath: moveSpeed

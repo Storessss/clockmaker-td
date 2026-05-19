@@ -15,6 +15,13 @@ public class Tower : Entity, IPointerEnterHandler, IPointerExitHandler
 
     int rangeRingSubdivisions = 30;
 
+    Vector3Int tilePosition;
+
+    public void Init(Vector3Int tilePosition)
+    {
+        this.tilePosition = tilePosition;
+    }
+
     protected void Start()
     {
         Init();
@@ -26,6 +33,12 @@ public class Tower : Entity, IPointerEnterHandler, IPointerExitHandler
         damage = data.damage;
         fireRate = data.fireRate;
         health = data.health;
+    }
+
+    protected override void Die()
+    {
+        LevelManager.main.usedTiles.Remove(tilePosition);
+        base.Die();
     }
 
     protected void Update()

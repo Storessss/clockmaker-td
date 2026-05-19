@@ -77,7 +77,7 @@ public class WaveManager : MonoBehaviour
         for (int i = 0; i < enemyPrefabs.Length; i++)
         {    
             if (LevelManager.main.currentWave >= enemyShowUpWave[i])
-            {    
+            {
                 enemiesToSpawn[i] = Mathf.RoundToInt(baseEnemies[i] * Mathf.Pow(
                     LevelManager.main.currentWave, 
                     difficultyScalingFactor

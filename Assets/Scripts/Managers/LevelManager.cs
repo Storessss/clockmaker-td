@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class LevelManager : MonoBehaviour
@@ -11,6 +12,7 @@ public class LevelManager : MonoBehaviour
     public int money = 500;
 
     public TowerData towerToPlace;
+    public List<Vector3Int> usedTiles = new List<Vector3Int>();
 
     void Awake()
     {
