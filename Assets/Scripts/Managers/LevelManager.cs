@@ -10,8 +10,8 @@ public class LevelManager : MonoBehaviour
     public int health = 10;
     public int money = 500;
 
-    public GameObject towerPrefabToPlace;
-    
+    public TowerData towerToPlace;
+
     void Awake()
     {
         main = this;

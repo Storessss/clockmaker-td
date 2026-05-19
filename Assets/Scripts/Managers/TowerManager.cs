@@ -46,20 +46,28 @@ public class TowerManager : MonoBehaviour
         !usedTiles.Contains(gridPosition))
         {
             PlaceTower(gridPosition);
-            usedTiles.Add(gridPosition);
         }
     }
 
     void PlaceTower(Vector3Int position)
     {
-        Vector3 worldPos = plotTilemap.CellToWorld(position);
-        worldPos += new Vector3(0.5f, 0.5f, 0); 
-        
-        Instantiate(LevelManager.main.towerPrefabToPlace, 
-        worldPos, Quaternion.identity);
-        
-        ClearHighlight(); 
-        tileIsValid = false;
+        if (LevelManager.main.towerToPlace != null)
+        {
+            if (LevelManager.main.money >= LevelManager.main.towerToPlace.cost)
+            {    
+                usedTiles.Add(gridPosition);
+                LevelManager.main.money -= LevelManager.main.towerToPlace.cost;
+
+                Vector3 worldPos = plotTilemap.CellToWorld(position);
+                worldPos += new Vector3(0.5f, 0.5f, 0); 
+                
+                Instantiate(LevelManager.main.towerToPlace.prefab, 
+                worldPos, Quaternion.identity);
+                
+                ClearHighlight(); 
+                tileIsValid = false;
+            }
+        }
     }
 
     void HighlightPlot(Vector3Int position)

@@ -11,7 +11,7 @@ public class TowerButton : MonoBehaviour
 
     public void SelectTower()
     {
-        LevelManager.main.towerPrefabToPlace = data.prefab;
+        LevelManager.main.towerToPlace = data;
         transform.parent.GetComponent<RightHudPanel>().SetDescription(data);
     }
 }
