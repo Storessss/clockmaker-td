@@ -9,12 +9,13 @@ public class WaveManager : MonoBehaviour
     [SerializeField] GameObject[] enemyPrefabs;
 
     [Header("Attributes")]
-    [SerializeField] int baseEnemies = 5;
+    [SerializeField] int[] baseEnemies;
+    [SerializeField] int[] enemyShowUpWave;
     [SerializeField] float timeBetweenEnemies = 0.5f;
     [SerializeField] float timeBetweenWaves = 5f;
     [SerializeField] float difficultyScalingFactor = 0.75f;
 
-    int enemiesToSpawn;
+    int[] enemiesToSpawn;
     bool isSpawning;
 
     IEnumerator StartWave()
@@ -23,17 +24,33 @@ public class WaveManager : MonoBehaviour
         yield return new WaitForSeconds(timeBetweenWaves);
         LevelManager.main.currentWave += 1;
         IncreaseDifficulty();
-        for (int i = 0; i < enemiesToSpawn; i++)
+        int allEnemiesToSpawn = 0;
+        foreach (int enemyToSpawn in enemiesToSpawn)
         {
-            SpawnEnemy();
-            LevelManager.main.enemiesAlive += 1;
-            yield return new WaitForSeconds(timeBetweenEnemies);
+            allEnemiesToSpawn += enemyToSpawn;
+        }
+        for (int i = 0; i < allEnemiesToSpawn; i++)
+        {    
+            for (int j = 0; j < enemyPrefabs.Length; j++)
+            {
+                if (enemiesToSpawn[j] > 0)
+                {
+                    if (LevelManager.main.currentWave >= enemyShowUpWave[j])
+                    {
+                        SpawnEnemy(j);
+                        LevelManager.main.enemiesAlive += 1;
+                        yield return new WaitForSeconds(timeBetweenEnemies);
+                    }
+                    enemiesToSpawn[j] -= 1;
+                }
+            }
         }
         isSpawning = false;
     }
 
     void Start()
     {
+        enemiesToSpawn = new int[enemyPrefabs.Length];
         StartCoroutine(StartWave());
     }
 
@@ -46,10 +63,10 @@ public class WaveManager : MonoBehaviour
         }
     }
 
-    void SpawnEnemy()
+    void SpawnEnemy(int index)
     {
         Instantiate(
-            enemyPrefabs[0], 
+            enemyPrefabs[index], 
             LevelManager.main.path[0].position, 
             Quaternion.identity
             );
@@ -57,9 +74,15 @@ public class WaveManager : MonoBehaviour
 
     void IncreaseDifficulty()
     {
-        enemiesToSpawn = Mathf.RoundToInt(baseEnemies * Mathf.Pow(
-            LevelManager.main.currentWave, 
-            difficultyScalingFactor
-            ));
+        for (int i = 0; i < enemyPrefabs.Length; i++)
+        {    
+            if (LevelManager.main.currentWave >= enemyShowUpWave[i])
+            {    
+                enemiesToSpawn[i] = Mathf.RoundToInt(baseEnemies[i] * Mathf.Pow(
+                    LevelManager.main.currentWave, 
+                    difficultyScalingFactor
+                    ));
+            }
+        }
     }
 }

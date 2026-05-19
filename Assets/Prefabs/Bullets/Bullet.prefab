@@ -167,3 +167,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rb: {fileID: 6425978221111323924}
   moveSpeed: 5
+  destroyTime: 10

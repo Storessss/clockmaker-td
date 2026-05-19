@@ -62,7 +62,7 @@ public class ShootingTower : Tower
             shootingPoint.transform.position, 
             Quaternion.identity
         );
-        bullet.GetComponent<Bullet>().Init(target, damage);
+        bullet.GetComponent<Bullet>().Init(target, damage, true);
         isShooting = false;
     }
 }

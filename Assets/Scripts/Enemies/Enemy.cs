@@ -3,22 +3,19 @@ using System.IO;
 using UnityEngine;
 using UnityEngine.U2D.Animation;
 
-public class Enemy : MonoBehaviour
+public class Enemy : Entity
 {
     [Header("References")]
-    [SerializeField] Rigidbody2D rb;
-    [SerializeField] SpriteRenderer sr;
-    [SerializeField] Material flashMaterial;
-    [SerializeField] Material defaultMaterial;
+    [SerializeField] protected Rigidbody2D rb;
 
     [Header("Attributes")]
     [SerializeField] float moveSpeed = 2f;
-    [SerializeField] int health = 100;
+    [SerializeField] int scoreIncrement = 5;
 
     Transform target;
     int pathIndex;
 
-    void Start()
+    protected void Start()
     {
         target = LevelManager.main.path[0];
     }
@@ -41,7 +38,7 @@ public class Enemy : MonoBehaviour
         }
     }
 
-    void FixedUpdate()
+    protected void FixedUpdate()
     {
         Vector2 direction = (target.position - transform.position).normalized;
         rb.linearVelocity = direction * moveSpeed;
@@ -53,31 +50,16 @@ public class Enemy : MonoBehaviour
         Destroy(gameObject);
     }
 
-    public void TakeDamage(int damage)
-    {
-        health -= damage;
-        sr.material = flashMaterial;
-        StartCoroutine(StopFlash());
-        if (health <= 0)
-        {
-            Die();
-        }
-    }
-
-    void Die()
+    protected override void Die()
     {
         LevelManager.main.money += 5;
-        Destroy(gameObject);
+        LevelManager.main.score += scoreIncrement;
+        base.Die();
     }
 
+    // Su OnDestroy così non devo metterlo in Die() e DamageBase()
     void OnDestroy()
     {
         LevelManager.main.enemiesAlive -= 1;
-    }
-
-    IEnumerator StopFlash()
-    {
-        yield return new WaitForSeconds(0.05f);
-        sr.material = defaultMaterial;
     }
 }

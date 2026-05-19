@@ -2,18 +2,16 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-public class Tower : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+public class Tower : Entity, IPointerEnterHandler, IPointerExitHandler
 {
     [Header("References")]
     [SerializeField] TowerData data;
-    [SerializeField] protected SpriteRenderer sr;
     [SerializeField] LineRenderer lr;
     [SerializeField] protected LayerMask enemyMask;
 
     protected float range;
     protected int damage;
     protected float fireRate;
-    int health;
 
     int rangeRingSubdivisions = 30;
 
@@ -33,20 +31,6 @@ public class Tower : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     protected void Update()
     {
         DrawRange();
-    }
-
-    public void TakeDamage(int damage)
-    {
-        health -= damage;
-        if (health <= 0)
-        {
-            Die();
-        }
-    }
-
-    void Die()
-    {
-        Destroy(gameObject);
     }
 
     // Codice per disegnare l'anello dell'area di azione

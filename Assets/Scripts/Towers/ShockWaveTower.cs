@@ -12,7 +12,7 @@ public class ShockwaveTower : Tower
     bool isAttacking;
     Sprite defaultSprite;
 
-    void Start()
+    new void Start()
     {
         base.Start();
         defaultSprite = sr.sprite;

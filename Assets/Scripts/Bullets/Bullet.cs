@@ -11,6 +11,7 @@ public class Bullet : MonoBehaviour
     [SerializeField] float moveSpeed = 5f;
     [SerializeField] float destroyTime = 5f;
 
+    bool playerBullet;
     Transform target;
     int damage;
     Vector2 direction;
@@ -34,22 +35,25 @@ public class Bullet : MonoBehaviour
         rb.linearVelocity = direction * moveSpeed;
     }
 
-    public void Init(Transform target, int damage)
+    public void Init(Transform target, int damage, bool playerBullet)
     {
         this.target = target;
         this.damage = damage;
+        this.playerBullet = playerBullet;
     }
 
     void OnTriggerEnter2D(Collider2D collision)
     {
-        // if (collision.transform == target)
-        // {
-            if (collision.CompareTag("Enemy"))
-            {
-                collision.GetComponent<Enemy>().TakeDamage(damage);
-                Destroy(gameObject);
-            }
-        // }
+        if (collision.CompareTag("Enemy") && playerBullet)
+        {
+            collision.GetComponent<Enemy>().TakeDamage(damage);
+            Destroy(gameObject);
+        }
+        else if (collision.CompareTag("Tower") && !playerBullet)
+        {
+            collision.GetComponent<Tower>().TakeDamage(damage);
+            Destroy(gameObject);
+        }
     }
 
     void RotateTowardsTarget()
