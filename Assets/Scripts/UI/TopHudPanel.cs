@@ -1,7 +1,7 @@
 using TMPro;
 using UnityEngine;
 
-public class InterfaceManager : MonoBehaviour
+public class TopHudPanel : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] TextMeshProUGUI waveText;
@@ -9,19 +9,11 @@ public class InterfaceManager : MonoBehaviour
     [SerializeField] TextMeshProUGUI healthText;
     [SerializeField] TextMeshProUGUI moneyText;
 
-    [SerializeField] TowerData[] data;
-    [SerializeField] GameObject towerButtonPrefab;
-
     void Update()
     {
         waveText.text = "Wave: " + LevelManager.main.currentWave;
         scoreText.text = "Score: " + LevelManager.main.score;
         healthText.text = LevelManager.main.health.ToString();
         moneyText.text = LevelManager.main.money.ToString();
-    }
-
-    void CreateTowerButtons()
-    {
-        
     }
 }

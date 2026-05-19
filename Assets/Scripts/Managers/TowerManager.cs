@@ -11,7 +11,6 @@ public class TowerManager : MonoBehaviour
     [SerializeField] Tilemap highlightTilemap;
     [SerializeField] TileBase highlightTile;
 
-    [SerializeField] GameObject testTower;
     Vector3Int gridPosition = Vector3Int.one * 9999;
     bool tileIsValid;
 
@@ -56,7 +55,8 @@ public class TowerManager : MonoBehaviour
         Vector3 worldPos = plotTilemap.CellToWorld(position);
         worldPos += new Vector3(0.5f, 0.5f, 0); 
         
-        Instantiate(testTower, worldPos, Quaternion.identity);
+        Instantiate(LevelManager.main.towerPrefabToPlace, 
+        worldPos, Quaternion.identity);
         
         ClearHighlight(); 
         tileIsValid = false;

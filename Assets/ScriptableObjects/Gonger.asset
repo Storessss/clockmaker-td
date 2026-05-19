@@ -20,6 +20,6 @@ MonoBehaviour:
   cost: 500
   damage: 50
   fireRate: 5
-  range: 2
+  range: 1.5
   health: 300
   type: Area damage
