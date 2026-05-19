@@ -27,11 +27,11 @@ public class RightHudPanel : MonoBehaviour
 
     void InitTowerButtons()
     {
-        for (int i = 0; i < data.Length; i++)
+        foreach (TowerData dataPiece in data)
         {
             GameObject towerButton = Instantiate(towerButtonPrefab, transform);
-            towerButton.GetComponent<Image>().sprite = data[i].image;
-            towerButton.GetComponent<TowerButton>().SetTowerType(data[i]);
+            towerButton.GetComponent<Image>().sprite = dataPiece.image;
+            towerButton.GetComponent<TowerButton>().SetTowerType(dataPiece);
         }
     }
 
