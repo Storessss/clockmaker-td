@@ -5287,7 +5287,7 @@ MonoBehaviour:
   - {fileID: 1900378692875530507, guid: f2a166cde94cd1a4d831ad135bc0df70, type: 3}
   - {fileID: 5627392621770112427, guid: 3e037d85e316b22499066380d73bd5d8, type: 3}
   baseEnemies: 0500000001000000010000000a000000
-  enemyShowUpWave: 01000000010000000700000001000000
+  enemyShowUpWave: 01000000040000000700000001000000
   timeBetweenEnemies: 0.45
   timeBetweenWaves: 5
   difficultyScalingFactor: 0.5

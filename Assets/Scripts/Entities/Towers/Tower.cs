@@ -27,8 +27,8 @@ public class Tower : Entity, IPointerEnterHandler, IPointerExitHandler
 
     new protected void Start()
     {
-        base.Start();
         Init();
+        base.Start();
         healthBarCanvasGroup =healthBarCanvas.GetComponent<CanvasGroup>();
     }
 

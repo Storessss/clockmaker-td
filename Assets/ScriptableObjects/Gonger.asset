@@ -17,9 +17,9 @@ MonoBehaviour:
   towerName: Gonger
   description: The Gonger is a very short range, slow fire rate, high damaging, area
     attack tower. Best placed on turns and path bends.
-  cost: 500
-  damage: 50
-  fireRate: 5
+  cost: 400
+  damage: 60
+  fireRate: 2.5
   range: 1.5
   health: 300
   type: Area damage

@@ -36,6 +36,10 @@ public class LevelManager : MonoBehaviour
         {
             GameOver(false);
         }
+        else if (currentWave > 35)
+        {
+            GameOver(true);
+        }
     }
 
     void GameOver(bool win)
