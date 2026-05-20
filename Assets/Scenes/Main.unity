@@ -1526,6 +1526,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 605924846461560966, guid: d3988f70c0e2aa4438a7c06a7417c345, type: 3}
   m_PrefabInstance: {fileID: 6250081490076834162}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &831590904 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5146878960241662068, guid: d3988f70c0e2aa4438a7c06a7417c345, type: 3}
+  m_PrefabInstance: {fileID: 6250081490076834162}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 17661047a8aeb134a8135984fc1f2aaf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &852484242
 GameObject:
   m_ObjectHideFlags: 0
@@ -5286,8 +5297,8 @@ MonoBehaviour:
   - {fileID: 3335201056571215935, guid: a2436eb9219f2434f8a6fede7d59e365, type: 3}
   - {fileID: 1900378692875530507, guid: f2a166cde94cd1a4d831ad135bc0df70, type: 3}
   - {fileID: 5627392621770112427, guid: 3e037d85e316b22499066380d73bd5d8, type: 3}
-  baseEnemies: 05000000010000000100000002000000
-  enemyShowUpWave: 0100000004000000070000000a000000
+  baseEnemies: 0500000001000000010000000a000000
+  enemyShowUpWave: 02000000020000000200000001000000
   timeBetweenEnemies: 0.45
   timeBetweenWaves: 5
   difficultyScalingFactor: 0.5
@@ -6686,6 +6697,34 @@ PrefabInstance:
       propertyPath: m_text
       value: Save and Quit
       objectReference: {fileID: 0}
+    - target: {fileID: 2064194144332631187, guid: d3988f70c0e2aa4438a7c06a7417c345, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2064194144332631187, guid: d3988f70c0e2aa4438a7c06a7417c345, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2064194144332631187, guid: d3988f70c0e2aa4438a7c06a7417c345, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 831590904}
+    - target: {fileID: 2064194144332631187, guid: d3988f70c0e2aa4438a7c06a7417c345, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2064194144332631187, guid: d3988f70c0e2aa4438a7c06a7417c345, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: SaveAndQuit
+      objectReference: {fileID: 0}
+    - target: {fileID: 2064194144332631187, guid: d3988f70c0e2aa4438a7c06a7417c345, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: WinLoseInterface, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 2064194144332631187, guid: d3988f70c0e2aa4438a7c06a7417c345, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 2073670267918395580, guid: d3988f70c0e2aa4438a7c06a7417c345, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -6893,6 +6932,10 @@ PrefabInstance:
     - target: {fileID: 5072371827079569028, guid: d3988f70c0e2aa4438a7c06a7417c345, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5083368835302187626, guid: d3988f70c0e2aa4438a7c06a7417c345, type: 3}
+      propertyPath: m_Name
+      value: SaveAndQuitButton
       objectReference: {fileID: 0}
     - target: {fileID: 5146878960241662068, guid: d3988f70c0e2aa4438a7c06a7417c345, type: 3}
       propertyPath: hudParent
