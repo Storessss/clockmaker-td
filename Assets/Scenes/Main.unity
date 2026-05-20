@@ -5286,8 +5286,8 @@ MonoBehaviour:
   - {fileID: 3335201056571215935, guid: a2436eb9219f2434f8a6fede7d59e365, type: 3}
   - {fileID: 1900378692875530507, guid: f2a166cde94cd1a4d831ad135bc0df70, type: 3}
   - {fileID: 5627392621770112427, guid: 3e037d85e316b22499066380d73bd5d8, type: 3}
-  baseEnemies: 0500000001000000010000000a000000
-  enemyShowUpWave: 01000000040000000700000001000000
+  baseEnemies: 05000000010000000100000002000000
+  enemyShowUpWave: 0100000004000000070000000a000000
   timeBetweenEnemies: 0.45
   timeBetweenWaves: 5
   difficultyScalingFactor: 0.5
@@ -6682,6 +6682,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1966298644545985941, guid: d3988f70c0e2aa4438a7c06a7417c345, type: 3}
+      propertyPath: m_text
+      value: Save and Quit
+      objectReference: {fileID: 0}
     - target: {fileID: 2073670267918395580, guid: d3988f70c0e2aa4438a7c06a7417c345, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -6719,6 +6723,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2660002437882313259, guid: d3988f70c0e2aa4438a7c06a7417c345, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 500
+      objectReference: {fileID: 0}
+    - target: {fileID: 2660002437882313259, guid: d3988f70c0e2aa4438a7c06a7417c345, type: 3}
       propertyPath: m_AnchoredPosition.x
       value: 0
       objectReference: {fileID: 0}
@@ -6750,6 +6758,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3159401584804922765, guid: d3988f70c0e2aa4438a7c06a7417c345, type: 3}
+      propertyPath: m_text
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 3832855706839475001, guid: d3988f70c0e2aa4438a7c06a7417c345, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -6796,6 +6808,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4019577966028228584, guid: d3988f70c0e2aa4438a7c06a7417c345, type: 3}
       propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4023172368967879257, guid: d3988f70c0e2aa4438a7c06a7417c345, type: 3}
+      propertyPath: m_Alpha
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4311159741880279714, guid: d3988f70c0e2aa4438a7c06a7417c345, type: 3}
