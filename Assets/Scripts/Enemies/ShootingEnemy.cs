@@ -1,9 +1,5 @@
 using System.Collections;
-using System.IO;
-using UnityEditor.Callbacks;
-using UnityEditor.Purchasing;
 using UnityEngine;
-using UnityEngine.U2D.Animation;
 
 public class ShootingEnemy : Enemy
 {

@@ -48,11 +48,11 @@ public class Tower : Entity, IPointerEnterHandler, IPointerExitHandler
 
     // Codice per disegnare l'anello dell'area di azione
     // Questo funziona solo nell'editor
-    void OnDrawGizmosSelected()
-    {
-        Handles.color = Color.black;
-        Handles.DrawWireDisc(transform.position, transform.forward, range);
-    }
+    // void OnDrawGizmosSelected()
+    // {
+    //     Handles.color = Color.black;
+    //     Handles.DrawWireDisc(transform.position, transform.forward, range);
+    // }
 
     // Questo lo disegna nel gioco usando un line renderer
     // Il codice serve a impostare un numero di punti in un cerchio
