@@ -8,11 +8,18 @@ public class LevelManager : MonoBehaviour
     public int enemiesAlive;
     public int currentWave;
     public int score;
-    public int health = 10;
+    public int lives = 10;
     public int money = 500;
 
     public TowerData towerToPlace;
     public List<Vector3Int> usedTiles = new List<Vector3Int>();
+
+    public int damageDealt = 0;
+    public int livesLost = 0;
+    public int moneySpent = 0;
+    public int towersBuilt = 0;
+    public int damageToTowers = 0;
+    public int towersLost = 0;
 
     void Awake()
     {

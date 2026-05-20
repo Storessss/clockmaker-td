@@ -43,6 +43,7 @@ public class Tower : Entity, IPointerEnterHandler, IPointerExitHandler
     protected override void Die()
     {
         LevelManager.main.usedTiles.Remove(tilePosition);
+        LevelManager.main.towersLost += 1;
         base.Die();
     }
 

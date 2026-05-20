@@ -13,7 +13,7 @@ public class TopHudPanel : MonoBehaviour
     {
         waveText.text = "Wave: " + LevelManager.main.currentWave;
         scoreText.text = "Score: " + LevelManager.main.score;
-        healthText.text = LevelManager.main.health.ToString();
+        healthText.text = LevelManager.main.lives.ToString();
         moneyText.text = LevelManager.main.money.ToString();
     }
 }

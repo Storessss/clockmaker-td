@@ -54,7 +54,7 @@ public class Bullet : MonoBehaviour
         else if (collision.CompareTag("Tower") && !playerBullet)
         {
             collision.GetComponent<Tower>().TakeDamage(damage);
-            // LevelManager.main.damageToTowers += damage;
+            LevelManager.main.damageToTowers += damage;
             Die();
         }
     }

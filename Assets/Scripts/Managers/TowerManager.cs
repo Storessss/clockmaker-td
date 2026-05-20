@@ -56,6 +56,8 @@ public class TowerManager : MonoBehaviour
             {    
                 LevelManager.main.usedTiles.Add(gridPosition);
                 LevelManager.main.money -= LevelManager.main.towerToPlace.cost;
+                LevelManager.main.moneySpent += LevelManager.main.towerToPlace.cost;
+                LevelManager.main.towersBuilt += 1;
 
                 Vector3 worldPos = plotTilemap.CellToWorld(position);
                 worldPos += new Vector3(0.5f, 0.5f, 0); 
