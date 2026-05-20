@@ -4,6 +4,7 @@ public class HealthBar : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] RectTransform rt;
+    [SerializeField] GameObject EntityGameObject;
 
     float defaultWidth;
     float defaultHeight;
@@ -13,17 +14,12 @@ public class HealthBar : MonoBehaviour
     {
         defaultWidth = rt.rect.width;
         defaultHeight = rt.rect.height;
-        Transform entityTransform = transform.parent.transform.parent
-        .transform.parent;
-        entity = entityTransform.GetComponent<Entity>();
+        entity = EntityGameObject.GetComponent<Entity>();
     }
 
     void UpdateHealthBar()
     {
         float newWidth = (float)entity.health / entity.maxHealth * defaultWidth;
-        Debug.Log(entity.health / entity.maxHealth * defaultWidth);
-        Debug.Log(entity.health.ToString() + " " + entity.maxHealth.ToString() + " " + defaultWidth.ToString());
-        Debug.Log(defaultHeight);
         rt.sizeDelta = new Vector2(newWidth, defaultHeight);
     }
 
