@@ -57,7 +57,12 @@ public class WinLoseInterface : MonoBehaviour
             thisCanvasGroup.blocksRaycasts = true;
             thisCanvasGroup.interactable = true;
 
-            Time.timeScale = 0.001f;
+            Time.timeScale = 0f;
         }
+    }
+
+    public void SaveAndQuit()
+    {
+        Debug.Log("I am working!");
     }
 }
