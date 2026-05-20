@@ -11,7 +11,13 @@ public class Entity : MonoBehaviour
     [SerializeField] Material defaultMaterial;
 
     [Header("Attributes")]
-    [SerializeField] protected int health = 100;
+    public int health = 100;
+    public int maxHealth;
+
+    protected void Start()
+    {
+        maxHealth = health;
+    }
 
     public void TakeDamage(int damage)
     {

@@ -1,6 +1,7 @@
 using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 public class Bullet : MonoBehaviour
 {
@@ -47,12 +48,14 @@ public class Bullet : MonoBehaviour
         if (collision.CompareTag("Enemy") && playerBullet)
         {
             collision.GetComponent<Enemy>().TakeDamage(damage);
-            Destroy(gameObject);
+            LevelManager.main.damageDealt += damage;
+            Die();
         }
         else if (collision.CompareTag("Tower") && !playerBullet)
         {
             collision.GetComponent<Tower>().TakeDamage(damage);
-            Destroy(gameObject);
+            // LevelManager.main.damageToTowers += damage;
+            Die();
         }
     }
 
@@ -69,6 +72,11 @@ public class Bullet : MonoBehaviour
     IEnumerator DestroyBullet()
     {
         yield return new WaitForSeconds(destroyTime);
+        Die();
+    }
+
+    void Die()
+    {
         Destroy(gameObject);
     }
 }

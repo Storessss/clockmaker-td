@@ -8,6 +8,7 @@ public class Tower : Entity, IPointerEnterHandler, IPointerExitHandler
     [SerializeField] TowerData data;
     [SerializeField] LineRenderer lr;
     [SerializeField] protected LayerMask enemyMask;
+    [SerializeField] Canvas healthBarCanvas;
 
     protected float range;
     protected int damage;
@@ -17,14 +18,18 @@ public class Tower : Entity, IPointerEnterHandler, IPointerExitHandler
 
     Vector3Int tilePosition;
 
+    CanvasGroup healthBarCanvasGroup;
+
     public void Init(Vector3Int tilePosition)
     {
         this.tilePosition = tilePosition;
     }
 
-    protected void Start()
+    new protected void Start()
     {
+        base.Start();
         Init();
+        healthBarCanvasGroup =healthBarCanvas.GetComponent<CanvasGroup>();
     }
 
     void Init()
@@ -92,10 +97,12 @@ public class Tower : Entity, IPointerEnterHandler, IPointerExitHandler
     public void OnPointerEnter(PointerEventData eventData)
     {
         lr.enabled = true;
+        healthBarCanvasGroup.alpha = 1.0f;
     }
 
     public void OnPointerExit(PointerEventData eventData)
     {
         lr.enabled = false;
+        healthBarCanvasGroup.alpha = 0f;
     }
 }

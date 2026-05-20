@@ -552,7 +552,7 @@ GameObject:
   - component: {fileID: 1269163763501482872}
   - component: {fileID: 87771319257608837}
   m_Layer: 0
-  m_Name: DamageTakenLabel
+  m_Name: LivesLostLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -605,7 +605,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Damage Taken:'
+  m_text: 'Lives Lost:'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 56ed362643b744a468f50ad9994a029a, type: 2}
   m_sharedMaterial: {fileID: 2426988686848775231, guid: 56ed362643b744a468f50ad9994a029a, type: 2}
@@ -686,6 +686,7 @@ GameObject:
   m_Component:
   - component: {fileID: 605924846461560966}
   - component: {fileID: 4023172368967879257}
+  - component: {fileID: 5146878960241662068}
   m_Layer: 0
   m_Name: WinLoseInterface
   m_TagString: Untagged
@@ -727,6 +728,26 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
+--- !u!114 &5146878960241662068
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2233481540743251644}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 17661047a8aeb134a8135984fc1f2aaf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  waveText: {fileID: 0}
+  scoreText: {fileID: 0}
+  damageDealtText: {fileID: 0}
+  livesLostText: {fileID: 0}
+  moneySpentText: {fileID: 0}
+  towersBuiltText: {fileID: 0}
+  damageToTowersText: {fileID: 0}
+  towersLostText: {fileID: 0}
 --- !u!1 &2249736974525780187
 GameObject:
   m_ObjectHideFlags: 0
@@ -1677,7 +1698,7 @@ GameObject:
   - component: {fileID: 6737636631697851188}
   - component: {fileID: 4820785386836091343}
   m_Layer: 0
-  m_Name: DamageTakenText
+  m_Name: LivesLostText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

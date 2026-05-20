@@ -76,6 +76,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 2619509369670186940}
   m_SourcePrefab: {fileID: 100100000, guid: 7defcbbe9eb2f0c448a5d7017415770f, type: 3}
+--- !u!223 &1358096682302287 stripped
+Canvas:
+  m_CorrespondingSourceObject: {fileID: 2598052475570841955, guid: 7defcbbe9eb2f0c448a5d7017415770f, type: 3}
+  m_PrefabInstance: {fileID: 2597154047906075180}
+  m_PrefabAsset: {fileID: 0}
 --- !u!120 &653091728484000272 stripped
 LineRenderer:
   m_CorrespondingSourceObject: {fileID: 3250137332759670844, guid: 7defcbbe9eb2f0c448a5d7017415770f, type: 3}
@@ -102,11 +107,13 @@ MonoBehaviour:
   flashMaterial: {fileID: 2100000, guid: 88b864734d7b5f4459dc93e6894181f5, type: 3}
   defaultMaterial: {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
   health: 100
+  maxHealth: 0
   data: {fileID: 11400000, guid: 00c2cbdc8cd57d8458d8145a2aad8ee8, type: 2}
   lr: {fileID: 653091728484000272}
   enemyMask:
     serializedVersion: 2
     m_Bits: 64
+  healthBarCanvas: {fileID: 1358096682302287}
   shockwavePrefab: {fileID: 6133664498605149233, guid: 49b6123a72f5b514da230276d3ba75b9, type: 3}
   attackSprite: {fileID: -3868974134008540754, guid: f571dd5992097324a9f8bf7f7ff25a59, type: 3}
 --- !u!212 &5310062154931120387 stripped

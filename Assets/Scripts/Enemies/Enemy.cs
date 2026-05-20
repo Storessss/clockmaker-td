@@ -15,8 +15,9 @@ public class Enemy : Entity
     Transform target;
     int pathIndex;
 
-    protected void Start()
+    new protected void Start()
     {
+        base.Start();
         target = LevelManager.main.path[0];
     }
 
@@ -46,7 +47,8 @@ public class Enemy : Entity
 
     void DamageBase()
     {
-        LevelManager.main.health -= 1;
+        LevelManager.main.lives -= 1;
+        LevelManager.main.livesLost += 1;
         Destroy(gameObject);
     }
 
