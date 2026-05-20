@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Unity.Collections;
 using UnityEngine;
 
 public class LevelManager : MonoBehaviour
@@ -21,8 +22,28 @@ public class LevelManager : MonoBehaviour
     public int damageToTowers = 0;
     public int towersLost = 0;
 
+    public bool gameOver = false;
+    public bool win = false;
+
     void Awake()
     {
         main = this;
+    }
+
+    void Update()
+    {
+        if (lives <= 0)
+        {
+            GameOver(false);
+        }
+    }
+
+    void GameOver(bool win)
+    {
+        if (!gameOver)
+        {
+            gameOver = true;
+            this.win = win;
+        }
     }
 }

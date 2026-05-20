@@ -724,9 +724,9 @@ CanvasGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2233481540743251644}
   m_Enabled: 1
-  m_Alpha: 1
-  m_Interactable: 1
-  m_BlocksRaycasts: 1
+  m_Alpha: 0
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
   m_IgnoreParentGroups: 0
 --- !u!114 &5146878960241662068
 MonoBehaviour:
@@ -740,14 +740,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 17661047a8aeb134a8135984fc1f2aaf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  waveText: {fileID: 0}
-  scoreText: {fileID: 0}
-  damageDealtText: {fileID: 0}
-  livesLostText: {fileID: 0}
-  moneySpentText: {fileID: 0}
-  towersBuiltText: {fileID: 0}
-  damageToTowersText: {fileID: 0}
-  towersLostText: {fileID: 0}
+  titleText: {fileID: 2341727379242484977}
+  waveText: {fileID: 7753148158868739845}
+  scoreText: {fileID: 4209443297131982781}
+  damageDealtText: {fileID: 1072198183631743839}
+  livesLostText: {fileID: 4820785386836091343}
+  moneySpentText: {fileID: 2125217658928361663}
+  towersBuiltText: {fileID: 5854072627682460871}
+  damageToTowersText: {fileID: 369616651892609343}
+  towersLostText: {fileID: 4152480083912001258}
+  nameInput: {fileID: 645425477856919202}
+  errorText: {fileID: 3159401584804922765}
+  hudParent: {fileID: 0}
+  thisParent: {fileID: 2233481540743251644}
 --- !u!1 &2249736974525780187
 GameObject:
   m_ObjectHideFlags: 0
@@ -1032,7 +1037,7 @@ GameObject:
   - component: {fileID: 2224551554317162695}
   - component: {fileID: 2341727379242484977}
   m_Layer: 0
-  m_Name: VictoryStatusText
+  m_Name: TitleText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1970,7 +1975,7 @@ GameObject:
   - component: {fileID: 737442742596719618}
   - component: {fileID: 3159401584804922765}
   m_Layer: 0
-  m_Name: ErrorsText
+  m_Name: ErrorText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2976,7 +2981,7 @@ GameObject:
   - component: {fileID: 6526476026518936680}
   - component: {fileID: 1146392139664393813}
   m_Layer: 0
-  m_Name: VictoryStatusPanel
+  m_Name: TitlePanel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
