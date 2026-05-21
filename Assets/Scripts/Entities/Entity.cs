@@ -12,6 +12,7 @@ public class Entity : MonoBehaviour
 
     [Header("Attributes")]
     public int health = 100;
+    [HideInInspector]
     public int maxHealth;
 
     protected void Start()

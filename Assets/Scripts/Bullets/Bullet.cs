@@ -1,5 +1,6 @@
 using System.Collections;
 using Unity.VisualScripting;
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -36,11 +37,19 @@ public class Bullet : MonoBehaviour
         rb.linearVelocity = direction * moveSpeed;
     }
 
-    public void Init(Transform target, int damage, bool playerBullet)
+    public void Init(
+        Transform target, 
+        int damage, 
+        bool playerBullet, 
+        // default = (0, 0)
+        // Grazie all'IA perché accetta solo primitivi
+        Vector2 direction = default
+        )
     {
         this.target = target;
         this.damage = damage;
         this.playerBullet = playerBullet;
+        this.direction = direction;
     }
 
     void OnTriggerEnter2D(Collider2D collision)

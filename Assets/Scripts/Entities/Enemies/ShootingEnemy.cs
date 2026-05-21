@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 
@@ -12,6 +13,7 @@ public class ShootingEnemy : Enemy
     [SerializeField] float fireRate = 1.0f;
     [SerializeField] float delayTime = 2.0f;
     [SerializeField] float shootingCooldownTime = 3.0f;
+    [SerializeField] int explosionBulletCount = 10;
 
     bool isStopped;
 
@@ -78,5 +80,31 @@ public class ShootingEnemy : Enemy
     {
         yield return new WaitForSeconds(shootingCooldownTime);
         StartCoroutine(StopAndShoot());
+    }
+
+    protected override void Die()
+    {
+        Explode();
+        base.Die();
+    }
+
+    void Explode()
+    {
+        // Chiesto all'IA di pulire questo codice
+        // Copiato e sistemato un po' 
+        for (int i = 0; i < explosionBulletCount; i++)
+        {
+            float angle = (i * 360f / explosionBulletCount) * Mathf.Deg2Rad;
+
+            Vector2 direction = new Vector2(
+                Mathf.Cos(angle), 
+                Mathf.Sin(angle));
+
+            GameObject bullet = Instantiate(
+                bulletPrefab, 
+                transform.position, 
+                Quaternion.identity);
+            bullet.GetComponent<Bullet>().Init(null, damage, false, direction);
+        }
     }
 }
