@@ -35,6 +35,8 @@ public class ScoreboardList : MonoBehaviour
 
         dbConnection.CreateTable<Scoreboard>();
 
+        // Stackoverflow non IA
+        // Non c'è la funzione per prendere tutti :(
         var scores = dbConnection.CreateCommand(
             "SELECT * FROM Scoreboard ORDER BY score DESC"
             ).ExecuteDeferredQuery<Scoreboard>();
