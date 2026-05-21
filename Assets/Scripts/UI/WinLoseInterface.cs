@@ -34,7 +34,9 @@ public class WinLoseInterface : MonoBehaviour
             towersBuiltText.text = LevelManager.main.towersBuilt.ToString();
             damageToTowersText.text = LevelManager.main.damageToTowers.ToString();
             towersLostText.text = LevelManager.main.towersLost.ToString();
-
+        }
+        else
+        {
             if (LevelManager.main.win)
             {
                 titleText.text = "Victory!";
@@ -43,9 +45,7 @@ public class WinLoseInterface : MonoBehaviour
             {
                 titleText.text = "Defeat!";
             }
-        }
-        else
-        {
+
             CanvasGroup hudCanvasGroup = hudParent.GetComponent<CanvasGroup>(); 
             CanvasGroup thisCanvasGroup = thisParent.GetComponent<CanvasGroup>();
 
