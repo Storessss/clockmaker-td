@@ -30,7 +30,7 @@ public class WinLoseInterface : MonoBehaviour
 
     void Update()
     {
-        if (!LevelManager.main.gameOver)
+        if (LevelManager.main.gameOver)
         {    
             waveText.text = LevelManager.main.currentWave.ToString();
             scoreText.text = LevelManager.main.score.ToString();
@@ -40,9 +40,6 @@ public class WinLoseInterface : MonoBehaviour
             towersBuiltText.text = LevelManager.main.towersBuilt.ToString();
             damageToTowersText.text = LevelManager.main.damageToTowers.ToString();
             towersLostText.text = LevelManager.main.towersLost.ToString();
-        }
-        else
-        {
             if (LevelManager.main.win)
             {
                 titleText.text = "Victory!";
