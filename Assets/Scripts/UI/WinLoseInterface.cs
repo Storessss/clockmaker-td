@@ -1,6 +1,12 @@
+using System.Data.Common;
+using System.IO;
 using System.Threading;
+using System.Threading.Tasks;
+using SQLite;
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.SocialPlatforms.Impl;
 
 public class WinLoseInterface : MonoBehaviour
 {
@@ -63,6 +69,43 @@ public class WinLoseInterface : MonoBehaviour
 
     public void SaveAndQuit()
     {
-        Debug.Log("I am working!");
+        if (string.IsNullOrEmpty(nameInput.text))
+        {
+            errorText.text = "Please insert a name";
+        }
+        else if (nameInput.text.Length > 15)
+        {
+            errorText.text = "The name is too long";
+        }
+        else
+        {     
+            string folderPath = Application.persistentDataPath;
+            string dbName = "database.db";
+            string dbPath = Path.Combine(folderPath, dbName);
+            SQLiteConnection dbConnection = new SQLiteConnection(dbPath);
+
+            dbConnection.CreateTable<Scoreboard>();
+
+            var score = new Scoreboard
+            {
+                username = nameInput.text,
+                wave = LevelManager.main.currentWave,
+                score = LevelManager.main.score
+            };
+
+            dbConnection.Insert(score);
+
+            SceneManager.LoadScene("MainMenu");
+
+            var scores = dbConnection.CreateCommand("select * from Scoreboard")
+            .ExecuteDeferredQuery<Scoreboard>();
+            foreach (var score1 in scores)
+            {
+                Debug.Log(score1.username+" "+score1.date.ToString("dd.MM.yyyy")+" "+score1.wave.ToString()+" "+score1.score.ToString());
+            }
+
+            dbConnection.Dispose();
+        }
+
     }
 }

@@ -1405,7 +1405,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: QUIT
+  m_text: Quit
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 26ad7cdfc080e56439a1a6c1675cd227, type: 2}
   m_sharedMaterial: {fileID: 6077028723809326353, guid: 26ad7cdfc080e56439a1a6c1675cd227, type: 2}
@@ -1785,7 +1785,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: LEADERBOARD
+  m_text: Scoreboard
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 26ad7cdfc080e56439a1a6c1675cd227, type: 2}
   m_sharedMaterial: {fileID: 6077028723809326353, guid: 26ad7cdfc080e56439a1a6c1675cd227, type: 2}
@@ -2159,7 +2159,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: PLAY
+  m_text: Play
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 26ad7cdfc080e56439a1a6c1675cd227, type: 2}
   m_sharedMaterial: {fileID: 6077028723809326353, guid: 26ad7cdfc080e56439a1a6c1675cd227, type: 2}

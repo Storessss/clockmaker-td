@@ -50,6 +50,12 @@ public class Bullet : MonoBehaviour
             collision.GetComponent<Enemy>().TakeDamage(damage);
             LevelManager.main.damageDealt += damage;
             Die();
+
+            // Enemy script = collision.GetComponent<Enemy>();
+            // script.TakeDamage(damage);
+            // int actualDamage = Mathf.Min(damage, script.health);
+            // Debug.Log(damage.ToString() + " " + script.health.ToString());
+            // LevelManager.main.damageDealt += actualDamage;
         }
         else if (collision.CompareTag("Tower") && !playerBullet)
         {

@@ -24,6 +24,7 @@ public class LevelManager : MonoBehaviour
 
     public bool gameOver = false;
     public bool win = false;
+    public int waveToWin;
 
     void Awake()
     {
@@ -36,7 +37,7 @@ public class LevelManager : MonoBehaviour
         {
             GameOver(false);
         }
-        else if (currentWave > 35)
+        else if (currentWave >= waveToWin && enemiesAlive <= 0)
         {
             GameOver(true);
         }

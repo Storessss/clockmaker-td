@@ -14,6 +14,7 @@ public class WaveManager : MonoBehaviour
     [SerializeField] float timeBetweenEnemies = 0.5f;
     [SerializeField] float timeBetweenWaves = 5f;
     [SerializeField] float difficultyScalingFactor = 0.75f;
+    [SerializeField] int waveToWin = 35;
 
     int[] enemiesToSpawn;
     bool isSpawning;
@@ -50,6 +51,7 @@ public class WaveManager : MonoBehaviour
 
     void Start()
     {
+        LevelManager.main.waveToWin = waveToWin;
         enemiesToSpawn = new int[enemyPrefabs.Length];
         StartCoroutine(StartWave());
     }

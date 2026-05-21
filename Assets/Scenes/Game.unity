@@ -2627,6 +2627,7 @@ MonoBehaviour:
   towersLost: 0
   gameOver: 0
   win: 0
+  waveToWin: 0
 --- !u!4 &1102420655
 Transform:
   m_ObjectHideFlags: 0
@@ -5297,11 +5298,12 @@ MonoBehaviour:
   - {fileID: 3335201056571215935, guid: a2436eb9219f2434f8a6fede7d59e365, type: 3}
   - {fileID: 1900378692875530507, guid: f2a166cde94cd1a4d831ad135bc0df70, type: 3}
   - {fileID: 5627392621770112427, guid: 3e037d85e316b22499066380d73bd5d8, type: 3}
-  baseEnemies: 0500000001000000010000000a000000
-  enemyShowUpWave: 02000000020000000200000001000000
+  baseEnemies: 05000000010000000100000002000000
+  enemyShowUpWave: 0100000004000000070000000a000000
   timeBetweenEnemies: 0.45
   timeBetweenWaves: 5
   difficultyScalingFactor: 0.5
+  waveToWin: 1
 --- !u!4 &1677766772
 Transform:
   m_ObjectHideFlags: 0
@@ -6555,6 +6557,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 605924846461560966, guid: d3988f70c0e2aa4438a7c06a7417c345, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 645425477856919202, guid: d3988f70c0e2aa4438a7c06a7417c345, type: 3}
+      propertyPath: m_ContentType
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 645425477856919202, guid: d3988f70c0e2aa4438a7c06a7417c345, type: 3}
+      propertyPath: m_CharacterValidation
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 790778997513097201, guid: d3988f70c0e2aa4438a7c06a7417c345, type: 3}
