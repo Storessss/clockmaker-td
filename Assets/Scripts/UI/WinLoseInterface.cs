@@ -76,10 +76,9 @@ public class WinLoseInterface : MonoBehaviour
         }
         else
         {     
-            string folderPath = Application.persistentDataPath;
-            string dbName = "database.db";
-            string dbPath = Path.Combine(folderPath, dbName);
-            SQLiteConnection dbConnection = new SQLiteConnection(dbPath);
+            // Aiuto dell'IA per capire la sintassi
+            // Una volta capita adattato o scritto a mano
+            SQLiteConnection dbConnection = new SQLiteConnection(Db.dbPath);
 
             dbConnection.CreateTable<Scoreboard>();
 
@@ -91,18 +90,21 @@ public class WinLoseInterface : MonoBehaviour
             };
 
             dbConnection.Insert(score);
-
-            SceneManager.LoadScene("MainMenu");
-
-            var scores = dbConnection.CreateCommand("select * from Scoreboard")
-            .ExecuteDeferredQuery<Scoreboard>();
-            foreach (var score1 in scores)
-            {
-                Debug.Log(score1.username+" "+score1.date.ToString("dd.MM.yyyy")+" "+score1.wave.ToString()+" "+score1.score.ToString());
-            }
-
             dbConnection.Dispose();
+
+            // Non funziona...
+            // Sembra che la UI non ce lo abbia bisogno quindi lo commento
+            // Time.timeScale = 1.0f;
+            SceneManager.LoadScene("MainMenu");
         }
 
+    }
+
+    void Start()
+    {
+        // Non viene reimpostato a 1.0 per qualche motivo
+        // Quindi lo metto nello Start e non prima di cambiare scena
+        Debug.Log(Time.timeScale);
+        Time.timeScale = 1.0f;
     }
 }

@@ -10,7 +10,7 @@ public class MainMenu : MonoBehaviour
 
     public void Leaderboard()
     {
-        SceneManager.LoadScene("Leaderboard");
+        SceneManager.LoadScene("Scoreboard");
     }
 
     public void Quit()

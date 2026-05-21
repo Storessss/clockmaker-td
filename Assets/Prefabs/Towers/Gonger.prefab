@@ -115,7 +115,7 @@ MonoBehaviour:
     m_Bits: 64
   healthBarCanvas: {fileID: 1358096682302287}
   shockwavePrefab: {fileID: 6133664498605149233, guid: 49b6123a72f5b514da230276d3ba75b9, type: 3}
-  attackSprite: {fileID: -3868974134008540754, guid: f571dd5992097324a9f8bf7f7ff25a59, type: 3}
+  attackSprite: {fileID: 6385957858660916124, guid: cbe143210189fe24a8afacee44c6bdef, type: 3}
 --- !u!212 &5310062154931120387 stripped
 SpriteRenderer:
   m_CorrespondingSourceObject: {fileID: 7907143085166099247, guid: 7defcbbe9eb2f0c448a5d7017415770f, type: 3}
