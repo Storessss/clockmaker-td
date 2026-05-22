@@ -2902,6 +2902,7 @@ MonoBehaviour:
   plotTilemap: {fileID: 1116423407}
   highlightTilemap: {fileID: 218580656}
   highlightTile: {fileID: 11400000, guid: de0a5966fb7f20d43836944f0500c74f, type: 2}
+  moneyText: {fileID: 330868619}
 --- !u!4 &1014422145
 Transform:
   m_ObjectHideFlags: 0

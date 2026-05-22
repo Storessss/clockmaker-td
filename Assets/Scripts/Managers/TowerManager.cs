@@ -1,4 +1,5 @@
-using System.Collections.Generic;
+using System.Collections;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Tilemaps;
@@ -10,6 +11,8 @@ public class TowerManager : MonoBehaviour
     [SerializeField] Tilemap plotTilemap;
     [SerializeField] Tilemap highlightTilemap;
     [SerializeField] TileBase highlightTile;
+
+    [SerializeField] TextMeshProUGUI moneyText;
 
     Vector3Int gridPosition = Vector3Int.one * 9999;
     bool tileIsValid;
@@ -74,6 +77,10 @@ public class TowerManager : MonoBehaviour
                     SoundManager.SoundEffect.TowerPlace);
                 tileIsValid = false;
             }
+            else
+            {
+                StartCoroutine(NotEnoughMoney());
+            }
         }
     }
 
@@ -87,6 +94,17 @@ public class TowerManager : MonoBehaviour
         if (gridPosition != Vector3Int.one * 9999)
         {
             highlightTilemap.SetTile(gridPosition, null);
+        }
+    }
+
+    IEnumerator NotEnoughMoney()
+    {
+        for (int i = 0; i < 3; i++)
+        {     
+            moneyText.color = Color.red;
+            yield return new WaitForSeconds(0.1f);
+            moneyText.color = Color.black;
+            yield return new WaitForSeconds(0.1f);
         }
     }
 }
