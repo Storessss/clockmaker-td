@@ -22,11 +22,14 @@ public class WinLoseInterface : MonoBehaviour
     [SerializeField] TextMeshProUGUI damageToTowersText;
     [SerializeField] TextMeshProUGUI towersLostText;
 
+    [SerializeField] TextMeshProUGUI yourNameText;
     [SerializeField] TMP_InputField  nameInput;
     [SerializeField] TextMeshProUGUI errorText;
 
     [SerializeField] GameObject hudParent;
     [SerializeField] GameObject thisParent;
+
+    [SerializeField] int nameMaxCharacters = 15;
 
     void Update()
     {
@@ -70,7 +73,7 @@ public class WinLoseInterface : MonoBehaviour
         {
             errorText.text = "Please insert a name";
         }
-        else if (nameInput.text.Length > 15)
+        else if (nameInput.text.Length > nameMaxCharacters)
         {
             errorText.text = "The name is too long";
         }
@@ -104,7 +107,8 @@ public class WinLoseInterface : MonoBehaviour
     {
         // Non viene reimpostato a 1.0 per qualche motivo
         // Quindi lo metto nello Start e non prima di cambiare scena
-        Debug.Log(Time.timeScale);
         Time.timeScale = 1.0f;
+
+        yourNameText.text = $"YOUR NAME: (Max. {nameMaxCharacters})";
     }
 }

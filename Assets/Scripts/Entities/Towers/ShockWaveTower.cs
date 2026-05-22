@@ -6,7 +6,7 @@ using UnityEngine.Rendering;
 public class ShockwaveTower : Tower
 {
     [Header("References")]
-    [SerializeField] GameObject shockwavePrefab;
+    [SerializeField] GameObject shockwaveParticlesPrefab;
     [SerializeField] Sprite attackSprite;
 
     bool isAttacking;
@@ -43,7 +43,10 @@ public class ShockwaveTower : Tower
         yield return new WaitForSeconds(fireRate);
         sr.sprite = attackSprite;
         DamageEnemies();
-        Instantiate(shockwavePrefab, transform.position, Quaternion.identity);
+        Instantiate(
+            shockwaveParticlesPrefab, 
+            transform.position, 
+            Quaternion.identity);
         isAttacking = false;
         yield return new WaitForSeconds(0.5f);
         sr.sprite = defaultSprite;

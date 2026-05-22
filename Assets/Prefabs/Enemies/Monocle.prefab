@@ -1,5 +1,36 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &8800653048534125234
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3888505935554351348}
+  m_Layer: 6
+  m_Name: ShootingPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3888505935554351348
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8800653048534125234}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.1459, y: 0.1043, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5957788584150720672}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1851603437993843751
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10,7 +41,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4033875293309275160, guid: aeb1246bed2d71b4b9a079bc607aac51, type: 3}
       propertyPath: m_Name
-      value: ShootingEnemy
+      value: Monocle
       objectReference: {fileID: 0}
     - target: {fileID: 5412313700573756551, guid: aeb1246bed2d71b4b9a079bc607aac51, type: 3}
       propertyPath: m_LocalPosition.x
@@ -71,7 +102,10 @@ PrefabInstance:
     m_RemovedComponents:
     - {fileID: 4905575190701864833, guid: aeb1246bed2d71b4b9a079bc607aac51, type: 3}
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 5412313700573756551, guid: aeb1246bed2d71b4b9a079bc607aac51, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3888505935554351348}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 4033875293309275160, guid: aeb1246bed2d71b4b9a079bc607aac51, type: 3}
       insertIndex: -1
@@ -103,7 +137,8 @@ MonoBehaviour:
   moveSpeed: 1.5
   scoreIncrement: 15
   bulletPrefab: {fileID: 1499055797826015419, guid: 95374e1d93be0874fbcad603c7ba4cfe, type: 3}
-  damage: 10
+  shootingPoint: {fileID: 8800653048534125234}
+  damage: 20
   bulletCount: 3
   fireRate: 1.5
   delayTime: 3
@@ -112,6 +147,11 @@ MonoBehaviour:
 --- !u!50 &4699464386646766661 stripped
 Rigidbody2D:
   m_CorrespondingSourceObject: {fileID: 6378766619462477922, guid: aeb1246bed2d71b4b9a079bc607aac51, type: 3}
+  m_PrefabInstance: {fileID: 1851603437993843751}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &5957788584150720672 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5412313700573756551, guid: aeb1246bed2d71b4b9a079bc607aac51, type: 3}
   m_PrefabInstance: {fileID: 1851603437993843751}
   m_PrefabAsset: {fileID: 0}
 --- !u!212 &8659107437733176210 stripped

@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 1935772610891137216}
   - component: {fileID: 4657788119275463389}
   m_Layer: 0
-  m_Name: Shockwave
+  m_Name: ShockwaveParticles
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

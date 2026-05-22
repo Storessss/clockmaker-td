@@ -114,7 +114,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   healthBarCanvas: {fileID: 1358096682302287}
-  shockwavePrefab: {fileID: 6133664498605149233, guid: 49b6123a72f5b514da230276d3ba75b9, type: 3}
+  shockwaveParticlesPrefab: {fileID: 6133664498605149233, guid: 49b6123a72f5b514da230276d3ba75b9, type: 3}
   attackSprite: {fileID: 6385957858660916124, guid: cbe143210189fe24a8afacee44c6bdef, type: 3}
 --- !u!212 &5310062154931120387 stripped
 SpriteRenderer:

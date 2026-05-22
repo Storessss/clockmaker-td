@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Brawler
   m_EditorClassIdentifier: 
   prefab: {fileID: 5270555069546835339, guid: cf10917e26189504fbb75a734863c176, type: 3}
-  image: {fileID: 2947047711362013255, guid: 3f10d7637d359d246b6788d75a47babe, type: 3}
+  image: {fileID: -3911539299186024051, guid: 528319ed14d82514d82f5f4bd5e2ddd4, type: 3}
   towerName: Brawler
   description: The Brawler is a medium range, avarage fire rate, avarage damage jack
     of all trades tower.

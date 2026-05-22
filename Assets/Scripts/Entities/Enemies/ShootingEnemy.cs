@@ -6,6 +6,7 @@ public class ShootingEnemy : Enemy
 {
     [Header("References")]
     [SerializeField] GameObject bulletPrefab;
+    [SerializeField] GameObject shootingPoint;
 
     [Header("Attributes")]
     [SerializeField] int damage = 10;
@@ -41,13 +42,14 @@ public class ShootingEnemy : Enemy
             Transform target = FindTarget();
             if (target != null)
             {    
-                GameObject bullet = Instantiate(bulletPrefab, 
-                transform.position, 
-                Quaternion.identity
+                GameObject bullet = Instantiate(
+                    bulletPrefab, 
+                    shootingPoint.transform.position, 
+                    Quaternion.identity
                 );
                 bullet.GetComponent<Bullet>().Init(target, damage, false);
+                yield return new WaitForSeconds(fireRate);
             }
-            yield return new WaitForSeconds(fireRate);
         }
         yield return new WaitForSeconds(delayTime);
         StartCoroutine(ShootingCooldown());
@@ -102,7 +104,7 @@ public class ShootingEnemy : Enemy
 
             GameObject bullet = Instantiate(
                 bulletPrefab, 
-                transform.position, 
+                shootingPoint.transform.position, 
                 Quaternion.identity);
             bullet.GetComponent<Bullet>().Init(null, damage, false, direction);
         }
