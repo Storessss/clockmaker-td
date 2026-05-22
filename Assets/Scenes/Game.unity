@@ -5956,7 +5956,7 @@ MonoBehaviour:
   enemyShowUpWave: 0100000004000000070000000a000000
   timeBetweenEnemies: 0.45
   timeBetweenWaves: 5
-  difficultyScalingFactor: 0.5
+  difficultyScalingFactor: 0.55
   waveToWin: 35
 --- !u!4 &1677766772
 Transform:
