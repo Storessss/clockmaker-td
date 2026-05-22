@@ -12,6 +12,8 @@ public class LevelManager : MonoBehaviour
     public int lives = 10;
     public int money = 500;
 
+    public float timeToNextWave = 0;
+
     public TowerData towerToPlace;
     public List<Vector3Int> usedTiles = new List<Vector3Int>();
 

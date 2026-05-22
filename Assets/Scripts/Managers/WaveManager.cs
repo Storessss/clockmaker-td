@@ -22,6 +22,7 @@ public class WaveManager : MonoBehaviour
     IEnumerator StartWave()
     {
         isSpawning = true;
+        LevelManager.main.timeToNextWave = timeBetweenWaves;
         yield return new WaitForSeconds(timeBetweenWaves);
         LevelManager.main.currentWave += 1;
         IncreaseDifficulty();
@@ -63,6 +64,7 @@ public class WaveManager : MonoBehaviour
             LevelManager.main.money += 100;
             StartCoroutine(StartWave());
         }
+        LevelManager.main.timeToNextWave -= Time.deltaTime;
     }
 
     void SpawnEnemy(int index)
