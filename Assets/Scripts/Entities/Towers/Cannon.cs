@@ -20,7 +20,7 @@ public class Cannon : MonoBehaviour
             transform.rotation = Quaternion.RotateTowards(
                 transform.rotation, 
                 targetRotation, 
-                rotationSpeed
+                rotationSpeed * Time.deltaTime
                 );
         }
         else
@@ -28,7 +28,7 @@ public class Cannon : MonoBehaviour
             transform.rotation = Quaternion.RotateTowards(
                 transform.rotation, 
                 Quaternion.Euler(new Vector3(0f, 0f, 0f)), 
-                rotationSpeed
+                rotationSpeed * Time.deltaTime
                 );
         }
     }

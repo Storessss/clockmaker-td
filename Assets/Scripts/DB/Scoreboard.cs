@@ -1,6 +1,5 @@
 using System;
-using Unity.VisualScripting.Dependencies.Sqlite;
-using UnityEngine;
+using SQLite;
 
 [Table("Scoreboard")]
 public class Scoreboard
