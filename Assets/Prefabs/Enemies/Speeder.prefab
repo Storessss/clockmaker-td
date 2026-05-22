@@ -10,7 +10,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4033875293309275160, guid: aeb1246bed2d71b4b9a079bc607aac51, type: 3}
       propertyPath: m_Name
-      value: QuickEnemy
+      value: Speeder
       objectReference: {fileID: 0}
     - target: {fileID: 4905575190701864833, guid: aeb1246bed2d71b4b9a079bc607aac51, type: 3}
       propertyPath: health
@@ -75,7 +75,7 @@ PrefabInstance:
     - target: {fileID: 7032762048597770165, guid: aeb1246bed2d71b4b9a079bc607aac51, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: -7002733804410405742, guid: 736ebeb6885b950459abf7146e498144, type: 3}
+      objectReference: {fileID: -1524419602176744087, guid: 87bec195e6111c245a96044e27eb18f1, type: 3}
     - target: {fileID: 7032762048597770165, guid: aeb1246bed2d71b4b9a079bc607aac51, type: 3}
       propertyPath: m_WasSpriteAssigned
       value: 1

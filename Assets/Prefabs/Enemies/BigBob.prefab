@@ -10,7 +10,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4033875293309275160, guid: aeb1246bed2d71b4b9a079bc607aac51, type: 3}
       propertyPath: m_Name
-      value: TankyEnemy
+      value: BigBob
       objectReference: {fileID: 0}
     - target: {fileID: 4905575190701864833, guid: aeb1246bed2d71b4b9a079bc607aac51, type: 3}
       propertyPath: health
@@ -75,7 +75,7 @@ PrefabInstance:
     - target: {fileID: 7032762048597770165, guid: aeb1246bed2d71b4b9a079bc607aac51, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: -877361218177969652, guid: 38136e09266c59049b26c7982177b34f, type: 3}
+      objectReference: {fileID: -6352354037393335984, guid: 2d40f984b36f238418beb8439c93dc34, type: 3}
     - target: {fileID: 7032762048597770165, guid: aeb1246bed2d71b4b9a079bc607aac51, type: 3}
       propertyPath: m_WasSpriteAssigned
       value: 1

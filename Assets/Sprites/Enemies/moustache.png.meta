@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 38136e09266c59049b26c7982177b34f
+guid: 418bd30dfd84c4f4bbf040dd353e4c9b
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -877361218177969652
-    second: tanky_enemy_0
+      213: 4896658886411782475
+    second: moustache_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -113,7 +113,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: tanky_enemy_0
+      name: moustache_0
       rect:
         serializedVersion: 2
         x: 0
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: c025ccade9cf2d3f0800000000000000
-      internalID: -877361218177969652
+      spriteID: b4985d6405d64f340800000000000000
+      internalID: 4896658886411782475
       vertices: []
       indices: 
       edges: []
@@ -148,7 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      tanky_enemy_0: -877361218177969652
+      moustache_0: 4896658886411782475
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

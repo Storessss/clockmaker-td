@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 736ebeb6885b950459abf7146e498144
+guid: fbbd0e46a7622c44fa5a8a02c6a0a6de
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -7002733804410405742
-    second: quick_enemy_0
+      213: 4546468060787468801
+    second: monocle_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -113,12 +113,12 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: quick_enemy_0
+      name: monocle_0
       rect:
         serializedVersion: 2
-        x: 1
+        x: 0
         y: 0
-        width: 14
+        width: 16
         height: 16
       alignment: 0
       pivot: {x: 0, y: 0}
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 29c7f7bf4ba41de90800000000000000
-      internalID: -7002733804410405742
+      spriteID: 10a65e1fc9c481f30800000000000000
+      internalID: 4546468060787468801
       vertices: []
       indices: 
       edges: []
@@ -148,7 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      quick_enemy_0: -7002733804410405742
+      monocle_0: 4546468060787468801
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

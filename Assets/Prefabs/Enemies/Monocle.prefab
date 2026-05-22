@@ -94,7 +94,7 @@ PrefabInstance:
     - target: {fileID: 7032762048597770165, guid: aeb1246bed2d71b4b9a079bc607aac51, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: -8225437381131836626, guid: 60f6b3e97a9b9164ca743585b7cdc12e, type: 3}
+      objectReference: {fileID: 4546468060787468801, guid: fbbd0e46a7622c44fa5a8a02c6a0a6de, type: 3}
     - target: {fileID: 7032762048597770165, guid: aeb1246bed2d71b4b9a079bc607aac51, type: 3}
       propertyPath: m_WasSpriteAssigned
       value: 1
@@ -138,10 +138,11 @@ MonoBehaviour:
   scoreIncrement: 15
   bulletPrefab: {fileID: 1499055797826015419, guid: 95374e1d93be0874fbcad603c7ba4cfe, type: 3}
   shootingPoint: {fileID: 8800653048534125234}
+  shootSprite: {fileID: -4156152946300586450, guid: 53d47212bbbcfdd43ad88239387911c6, type: 3}
   damage: 20
   bulletCount: 3
-  fireRate: 1.5
-  delayTime: 3
+  fireRate: 1
+  delayTime: 2
   shootingCooldownTime: 1.5
   explosionBulletCount: 20
 --- !u!50 &4699464386646766661 stripped

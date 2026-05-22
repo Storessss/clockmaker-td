@@ -10,7 +10,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4033875293309275160, guid: aeb1246bed2d71b4b9a079bc607aac51, type: 3}
       propertyPath: m_Name
-      value: NormalEnemy
+      value: Moustache
       objectReference: {fileID: 0}
     - target: {fileID: 4905575190701864833, guid: aeb1246bed2d71b4b9a079bc607aac51, type: 3}
       propertyPath: health
@@ -71,7 +71,7 @@ PrefabInstance:
     - target: {fileID: 7032762048597770165, guid: aeb1246bed2d71b4b9a079bc607aac51, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 6252605778565371076, guid: 27e1ccf64f317434aa7850c6225e31b4, type: 3}
+      objectReference: {fileID: 4896658886411782475, guid: 418bd30dfd84c4f4bbf040dd353e4c9b, type: 3}
     - target: {fileID: 7032762048597770165, guid: aeb1246bed2d71b4b9a079bc607aac51, type: 3}
       propertyPath: m_WasSpriteAssigned
       value: 1

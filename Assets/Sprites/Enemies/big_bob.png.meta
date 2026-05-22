@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 60f6b3e97a9b9164ca743585b7cdc12e
+guid: 2d40f984b36f238418beb8439c93dc34
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -8225437381131836626
-    second: shooting_enemy_0
+      213: -6352354037393335984
+    second: big_bob_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -113,7 +113,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: shooting_enemy_0
+      name: big_bob_0
       rect:
         serializedVersion: 2
         x: 0
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: e23ea67384069dd80800000000000000
-      internalID: -8225437381131836626
+      spriteID: 059d6a1c8a7e7d7a0800000000000000
+      internalID: -6352354037393335984
       vertices: []
       indices: 
       edges: []
@@ -148,7 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      shooting_enemy_0: -8225437381131836626
+      big_bob_0: -6352354037393335984
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

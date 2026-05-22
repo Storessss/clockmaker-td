@@ -7,6 +7,7 @@ public class ShootingEnemy : Enemy
     [Header("References")]
     [SerializeField] GameObject bulletPrefab;
     [SerializeField] GameObject shootingPoint;
+    [SerializeField] Sprite shootSprite;
 
     [Header("Attributes")]
     [SerializeField] int damage = 10;
@@ -18,10 +19,13 @@ public class ShootingEnemy : Enemy
 
     bool isStopped;
 
+    Sprite defaultSprite;
+
     new void Start()
     {
         base.Start();
         StartCoroutine(ShootingCooldown());
+        defaultSprite = sr.sprite;
     }
 
     new void FixedUpdate()
@@ -39,6 +43,8 @@ public class ShootingEnemy : Enemy
         yield return new WaitForSeconds(delayTime);
         for (int i = 0; i < bulletCount; i++)
         {
+            yield return new WaitForSeconds(fireRate);
+            sr.sprite = shootSprite;
             Transform target = FindTarget();
             if (target != null)
             {    
@@ -48,8 +54,9 @@ public class ShootingEnemy : Enemy
                     Quaternion.identity
                 );
                 bullet.GetComponent<Bullet>().Init(target, damage, false);
-                yield return new WaitForSeconds(fireRate);
             }
+            yield return new WaitForSeconds(0.5f);
+            sr.sprite = defaultSprite;
         }
         yield return new WaitForSeconds(delayTime);
         StartCoroutine(ShootingCooldown());
