@@ -23,24 +23,23 @@ public class TowerManager : MonoBehaviour
 
     void Update()
     {
+        ClearHighlight();
+        
         Vector3 mousePosition = Camera.main.ScreenToWorldPoint(
             Mouse.current.position.ReadValue());
-        Vector3Int newGridPositon = plotTilemap.WorldToCell(mousePosition);
-        if (gridPosition != newGridPositon)
+        gridPosition = plotTilemap.WorldToCell(mousePosition);
+
+        if (plotTilemap.GetTile(gridPosition) != null &&
+        !LevelManager.main.usedTiles.Contains(gridPosition))
         {
-            ClearHighlight();
-            gridPosition = newGridPositon;
-            if (plotTilemap.GetTile(gridPosition) != null &&
-            !LevelManager.main.usedTiles.Contains(gridPosition))
-            {
-                tileIsValid = true;
-                HighlightPlot(gridPosition);
-            }
-            else
-            {
-                tileIsValid = false;
-            }
+            tileIsValid = true;
+            HighlightPlot(gridPosition);
         }
+        else
+        {
+            tileIsValid = false;
+        }
+        
         if (clickAction.IsPressed() && tileIsValid && 
         !LevelManager.main.usedTiles.Contains(gridPosition))
         {
