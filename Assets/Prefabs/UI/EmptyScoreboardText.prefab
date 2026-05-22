@@ -68,7 +68,7 @@ MonoBehaviour:
   m_text: 'Nothing here yet...
 
 
-    Play the game to be able to save your scores'
+    Play the game to be able to save your score'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 56ed362643b744a468f50ad9994a029a, type: 2}
   m_sharedMaterial: {fileID: 2426988686848775231, guid: 56ed362643b744a468f50ad9994a029a, type: 2}
