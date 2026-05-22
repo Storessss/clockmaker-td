@@ -17,7 +17,7 @@ MonoBehaviour:
   towerName: Seeker
   description: The Seeker is a very wide range but low damaging tower. Because of
     its low health it is best placed in the backline.
-  cost: 200
+  cost: 125
   damage: 5
   fireRate: 0.4
   range: 10
