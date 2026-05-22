@@ -44,10 +44,11 @@ public class ShootingEnemy : Enemy
         for (int i = 0; i < bulletCount; i++)
         {
             yield return new WaitForSeconds(fireRate);
-            sr.sprite = shootSprite;
             Transform target = FindTarget();
             if (target != null)
             {    
+                sr.sprite = shootSprite;
+                
                 GameObject bullet = Instantiate(
                     bulletPrefab, 
                     shootingPoint.transform.position, 
