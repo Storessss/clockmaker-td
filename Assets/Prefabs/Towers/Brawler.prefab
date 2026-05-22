@@ -253,6 +253,8 @@ MonoBehaviour:
   defaultMaterial: {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
   health: 100
   maxHealth: 0
+  hitSound: 10
+  deathSound: 9
   data: {fileID: 11400000, guid: 028528b0e10673e469da53112f7b6fb5, type: 2}
   lr: {fileID: 5667718085528515611}
   enemyMask:
@@ -261,6 +263,7 @@ MonoBehaviour:
   healthBarCanvas: {fileID: 5166521339319856452}
   bulletPrefab: {fileID: 1101969738466917751, guid: b681f7527227b70429e17019e8d99f0e, type: 3}
   shootingPoint: {fileID: 3651660704765826290}
+  shootSound: 0
   target: {fileID: 0}
 --- !u!120 &5667718085528515611 stripped
 LineRenderer:

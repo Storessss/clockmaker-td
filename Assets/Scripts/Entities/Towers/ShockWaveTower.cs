@@ -47,6 +47,7 @@ public class ShockwaveTower : Tower
             shockwaveParticlesPrefab, 
             transform.position, 
             Quaternion.identity);
+        SoundManager.main.PlaySound(attackSound);
         isAttacking = false;
         yield return new WaitForSeconds(0.5f);
         sr.sprite = defaultSprite;

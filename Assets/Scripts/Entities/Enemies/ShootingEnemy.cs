@@ -49,6 +49,7 @@ public class ShootingEnemy : Enemy
             if (target != null)
             {    
                 sr.sprite = shootSprite;
+                SoundManager.main.PlaySound(attackSound);
 
                 GameObject bullet = Instantiate(
                     bulletPrefab, 
@@ -121,5 +122,6 @@ public class ShootingEnemy : Enemy
                 false, 
                 direction);
         }
+        SoundManager.main.PlaySound(SoundManager.SoundEffect.EnemyExplode);
     }
 }

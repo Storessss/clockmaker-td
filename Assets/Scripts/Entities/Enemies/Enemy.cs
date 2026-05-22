@@ -49,6 +49,7 @@ public class Enemy : Entity
     {
         LevelManager.main.lives -= 1;
         LevelManager.main.livesLost += 1;
+        SoundManager.main.PlaySound(SoundManager.SoundEffect.BaseHit);
         Destroy(gameObject);
     }
 

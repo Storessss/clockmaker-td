@@ -15,6 +15,10 @@ public class Entity : MonoBehaviour
     [HideInInspector]
     public int maxHealth;
 
+    [SerializeField] SoundManager.SoundEffect hitSound;
+    [SerializeField] SoundManager.SoundEffect deathSound;
+    [SerializeField] protected SoundManager.SoundEffect attackSound;
+
     protected void Start()
     {
         maxHealth = health;
@@ -25,6 +29,7 @@ public class Entity : MonoBehaviour
         health -= damage;
         sr.material = flashMaterial;
         StartCoroutine(StopFlash());
+        SoundManager.main.PlaySound(hitSound);
         if (health <= 0)
         {
             Die();
@@ -33,6 +38,7 @@ public class Entity : MonoBehaviour
 
     protected virtual void Die()
     {
+        SoundManager.main.PlaySound(deathSound);
         Destroy(gameObject);
     }
 

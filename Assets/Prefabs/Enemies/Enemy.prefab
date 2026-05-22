@@ -165,9 +165,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 552aa8932f01850469d8926c66ff6b93, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  rb: {fileID: 6378766619462477922}
   sr: {fileID: 7032762048597770165}
   flashMaterial: {fileID: 2100000, guid: 88b864734d7b5f4459dc93e6894181f5, type: 3}
   defaultMaterial: {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
-  moveSpeed: 2
   health: 100
+  maxHealth: 0
+  hitSound: 3
+  deathSound: 1
+  rb: {fileID: 6378766619462477922}
+  moveSpeed: 2
+  scoreIncrement: 5

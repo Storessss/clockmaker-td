@@ -51,6 +51,14 @@ public class LevelManager : MonoBehaviour
         {
             gameOver = true;
             this.win = win;
+            if (win)
+            {
+                SoundManager.main.PlaySound(SoundManager.SoundEffect.GameWin);
+            }
+            else
+            {
+                SoundManager.main.PlaySound(SoundManager.SoundEffect.GameLose);
+            }
         }
     }
 }

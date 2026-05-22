@@ -24,7 +24,7 @@ public class TowerManager : MonoBehaviour
     void Update()
     {
         ClearHighlight();
-        
+
         Vector3 mousePosition = Camera.main.ScreenToWorldPoint(
             Mouse.current.position.ReadValue());
         gridPosition = plotTilemap.WorldToCell(mousePosition);
@@ -40,8 +40,9 @@ public class TowerManager : MonoBehaviour
             tileIsValid = false;
         }
         
-        if (clickAction.IsPressed() && tileIsValid && 
-        !LevelManager.main.usedTiles.Contains(gridPosition))
+        // TODO: tolto parte di condizione controlla se funziona ancora:
+        // && !LevelManager.main.usedTiles.Contains(gridPosition)
+        if (clickAction.IsPressed() && tileIsValid)
         {
             PlaceTower(gridPosition);
         }
@@ -55,7 +56,8 @@ public class TowerManager : MonoBehaviour
             {    
                 LevelManager.main.usedTiles.Add(gridPosition);
                 LevelManager.main.money -= LevelManager.main.towerToPlace.cost;
-                LevelManager.main.moneySpent += LevelManager.main.towerToPlace.cost;
+                LevelManager.main.moneySpent += LevelManager.main.towerToPlace.
+                cost;
                 LevelManager.main.towersBuilt += 1;
 
                 Vector3 worldPos = plotTilemap.CellToWorld(position);
@@ -67,7 +69,9 @@ public class TowerManager : MonoBehaviour
 
                 tower.GetComponent<Tower>().Init(gridPosition);
                 
-                ClearHighlight(); 
+                ClearHighlight();
+                SoundManager.main.PlaySound(
+                    SoundManager.SoundEffect.TowerPlace);
                 tileIsValid = false;
             }
         }

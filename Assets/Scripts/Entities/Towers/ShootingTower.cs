@@ -64,5 +64,7 @@ public class ShootingTower : Tower
         );
         bullet.GetComponent<Bullet>().Init(target, damage, true);
         isShooting = false;
+
+        SoundManager.main.PlaySound(attackSound);
     }
 }

@@ -13,5 +13,6 @@ public class TowerButton : MonoBehaviour
     {
         LevelManager.main.towerToPlace = data;
         transform.parent.GetComponent<RightHudPanel>().SetDescription(data);
+        SoundManager.main.PlaySound(SoundManager.SoundEffect.TowerPlace);
     }
 }
