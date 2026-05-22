@@ -135,7 +135,7 @@ MonoBehaviour:
   maxHealth: 0
   rb: {fileID: 4699464386646766661}
   moveSpeed: 1.5
-  scoreIncrement: 15
+  scoreIncrement: 20
   bulletPrefab: {fileID: 1499055797826015419, guid: 95374e1d93be0874fbcad603c7ba4cfe, type: 3}
   shootingPoint: {fileID: 8800653048534125234}
   shootSprite: {fileID: -4156152946300586450, guid: 53d47212bbbcfdd43ad88239387911c6, type: 3}
@@ -144,7 +144,8 @@ MonoBehaviour:
   fireRate: 1
   delayTime: 2
   shootingCooldownTime: 1.5
-  explosionBulletCount: 20
+  explosionBulletCount: 15
+  explosionBulletDamage: 5
 --- !u!50 &4699464386646766661 stripped
 Rigidbody2D:
   m_CorrespondingSourceObject: {fileID: 6378766619462477922, guid: aeb1246bed2d71b4b9a079bc607aac51, type: 3}
