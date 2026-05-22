@@ -21,5 +21,5 @@ MonoBehaviour:
   damage: 60
   fireRate: 2.5
   range: 1.5
-  health: 300
+  health: 200
   type: Area damage
