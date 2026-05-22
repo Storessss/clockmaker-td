@@ -108,9 +108,9 @@ MonoBehaviour:
   defaultMaterial: {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
   health: 100
   maxHealth: 0
-  hitSound: 10
-  deathSound: 9
-  attackSound: 7
+  hitSound: 11
+  deathSound: 10
+  attackSound: 8
   data: {fileID: 11400000, guid: 00c2cbdc8cd57d8458d8145a2aad8ee8, type: 2}
   lr: {fileID: 653091728484000272}
   enemyMask:

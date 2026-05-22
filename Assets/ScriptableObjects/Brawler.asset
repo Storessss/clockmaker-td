@@ -18,7 +18,7 @@ MonoBehaviour:
   description: The Brawler is a medium range, avarage fire rate, avarage damage jack
     of all trades tower.
   cost: 250
-  damage: 10
+  damage: 15
   fireRate: 0.35
   range: 3.5
   health: 80
