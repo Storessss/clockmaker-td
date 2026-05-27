@@ -5,6 +5,7 @@ using UnityEngine;
 public class TowerData : ScriptableObject
 {
     public GameObject prefab;
+    // Sprite mostrata nella UI
     public Sprite image;
 
     public string towerName;
@@ -14,5 +15,6 @@ public class TowerData : ScriptableObject
     public float fireRate;
     public float range;
     public int health;
+    // Danno ad area / danno singolo
     public string type;
 }

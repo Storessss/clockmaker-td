@@ -34,6 +34,7 @@ public class ShootingEnemy : Enemy
         base.FixedUpdate();
         if (isStopped)
         {
+            // Ferma il movimento ereditato dalla classe base
             rb.linearVelocity = Vector2.zero;
         }
     }
@@ -41,16 +42,23 @@ public class ShootingEnemy : Enemy
     IEnumerator StopAndShoot()
     {
         isStopped = true;
+        // Attesa iniziale
         yield return new WaitForSeconds(delayTime);
+        // Spara X volte
         for (int i = 0; i < bulletCount; i++)
         {
+            // Attesa tra proiettili
             yield return new WaitForSeconds(fireRate);
+            // Trova bersaglio
             Transform target = FindTarget();
+            // Se lo ha trovato
             if (target != null)
             {    
+                // Animazione di un frame
                 sr.sprite = shootSprite;
                 SoundManager.main.PlaySound(attackSound);
 
+                // Creazione proiettile
                 GameObject bullet = Instantiate(
                     bulletPrefab, 
                     shootingPoint.transform.position, 
@@ -58,14 +66,17 @@ public class ShootingEnemy : Enemy
                 );
                 bullet.GetComponent<Bullet>().Init(target, damage, false);
             }
+            // Sprite torna l'originale
             yield return new WaitForSeconds(0.5f);
             sr.sprite = defaultSprite;
         }
         yield return new WaitForSeconds(delayTime);
+        // Cooldown prima di sparare ancora
         StartCoroutine(ShootingCooldown());
         isStopped = false;
     }
 
+    // Controlla quale torre è più vicina
     Transform FindTarget()
     {
         GameObject[] towers = GameObject.FindGameObjectsWithTag("Tower");
@@ -106,6 +117,7 @@ public class ShootingEnemy : Enemy
         // Copiato e sistemato un po' 
         for (int i = 0; i < explosionBulletCount; i++)
         {
+            // Cerchio di proiettili
             float angle = i * 360f / explosionBulletCount * Mathf.Deg2Rad;
 
             Vector2 direction = new Vector2(
@@ -116,6 +128,7 @@ public class ShootingEnemy : Enemy
                 bulletPrefab, 
                 shootingPoint.transform.position, 
                 Quaternion.identity);
+            // Non passa bersaglio ma direzione direttamente
             bullet.GetComponent<Bullet>().Init(
                 null, 
                 explosionBulletDamage, 

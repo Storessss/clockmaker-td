@@ -53,6 +53,7 @@ public class ShockwaveTower : Tower
         sr.sprite = defaultSprite;
     }
 
+    // Danneggia tutti i nemici nel raggio
     void DamageEnemies()
     {
         RaycastHit2D[] hits = RangeRaycast();

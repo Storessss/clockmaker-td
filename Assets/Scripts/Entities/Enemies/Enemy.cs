@@ -23,6 +23,7 @@ public class Enemy : Entity
 
     void Update()
     {
+        // Passa da punto a punto
         if (Vector2.Distance(target.position, transform.position) <= 0.1f)
         {
             transform.position = target.position;

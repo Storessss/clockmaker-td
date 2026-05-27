@@ -28,8 +28,10 @@ public class TowerManager : MonoBehaviour
     {
         ClearHighlight();
 
+        // Posizione mouse in world pos
         Vector3 mousePosition = Camera.main.ScreenToWorldPoint(
             Mouse.current.position.ReadValue());
+        // Posizione mouse in celle
         gridPosition = plotTilemap.WorldToCell(mousePosition);
 
         if (plotTilemap.GetTile(gridPosition) != null &&
@@ -53,16 +55,21 @@ public class TowerManager : MonoBehaviour
 
     void PlaceTower(Vector3Int position)
     {
+        // Se una torre è selezionata
         if (LevelManager.main.towerToPlace != null)
         {
+            // Se si hanno soldi
             if (LevelManager.main.money >= LevelManager.main.towerToPlace.cost)
             {    
+                // Aggiunge a celle occupate
                 LevelManager.main.usedTiles.Add(gridPosition);
+                // Statistiche
                 LevelManager.main.money -= LevelManager.main.towerToPlace.cost;
                 LevelManager.main.moneySpent += LevelManager.main.towerToPlace.
                 cost;
                 LevelManager.main.towersBuilt += 1;
 
+                // Posiziona torre al centro
                 Vector3 worldPos = plotTilemap.CellToWorld(position);
                 worldPos += new Vector3(0.5f, 0.5f, 0); 
                 
@@ -97,6 +104,7 @@ public class TowerManager : MonoBehaviour
         }
     }
 
+    // Lampeggia i soldi di rosse se non si hanno abbastanza fondi
     IEnumerator NotEnoughMoney()
     {
         for (int i = 0; i < 3; i++)

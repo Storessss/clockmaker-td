@@ -19,6 +19,7 @@ public class Bullet : MonoBehaviour
     {
         if (target == null)
         {
+            // Si distrugge dopo un po' così si spera sia fuori dallo schermo
             StartCoroutine(DestroyBullet());
         }
         else
@@ -27,6 +28,8 @@ public class Bullet : MonoBehaviour
 
             RotateTowardsTarget();
         }
+        // Se non ha una direzione perché il nemico e morto
+        // Va in alto per non stare fermo
         if (direction == Vector2.zero)
         {
             direction = Vector2.up;
@@ -71,6 +74,7 @@ public class Bullet : MonoBehaviour
         }
     }
 
+    // Serve per i missili sparati dal Seeker
     void RotateTowardsTarget()
     {
         float angle = Mathf.Atan2(

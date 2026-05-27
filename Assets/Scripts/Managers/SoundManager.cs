@@ -33,6 +33,7 @@ public class SoundManager : MonoBehaviour
 
     void Start()
     {
+        // Imposta l'array di effetti sonori
         soundEffects = new AudioClip[]
         {
             baseHit,
@@ -68,6 +69,7 @@ public class SoundManager : MonoBehaviour
         TowerPlace
     }
 
+    // Emette suono in base al elemento dell'enum passato
     public void PlaySound(SoundEffect soundEffect)
     {
         audioSource.PlayOneShot(soundEffects[(int)soundEffect]);

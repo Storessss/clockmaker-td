@@ -5,18 +5,22 @@ using UnityEngine;
 public class LevelManager : MonoBehaviour
 {
     public static LevelManager main;
+    // Variabili gestione ondate
     public Transform[] path;
     public int enemiesAlive;
     public int currentWave;
     public int score;
+    // Risorse
     public int lives = 10;
     public int money = 500;
 
     public float timeToNextWave = 0;
 
+    // Variabili posizionamento torri
     public TowerData towerToPlace;
     public List<Vector3Int> usedTiles = new List<Vector3Int>();
 
+    // Statistiche
     public int damageDealt = 0;
     public int livesLost = 0;
     public int moneySpent = 0;
@@ -24,6 +28,7 @@ public class LevelManager : MonoBehaviour
     public int damageToTowers = 0;
     public int towersLost = 0;
 
+    // Variabili fine partita
     public bool gameOver = false;
     public bool win = false;
     public int waveToWin;

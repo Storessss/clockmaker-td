@@ -18,6 +18,7 @@ public class CameraResolution : MonoBehaviour
     #region metody
 
     #region rescale camera
+    // Determina se le proporzioni combaciano e altrimenti aggiunge barre
     private void RescaleCamera()
     {
 
@@ -65,12 +66,14 @@ public class CameraResolution : MonoBehaviour
     void OnPreCull()
     {
         if (Application.isEditor) return;
+        // Salva il rect della camera
         Rect wp = Camera.main.rect;
         Rect nr = new Rect(0, 0, 1, 1);
 
         Camera.main.rect = nr;
+        // Rende tutto nero
         GL.Clear(true, true, Color.black);
-       
+       // Ripristina rect salvato
         Camera.main.rect = wp;
 
     }

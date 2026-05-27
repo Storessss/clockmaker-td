@@ -85,6 +85,7 @@ public class Tower : Entity, IPointerEnterHandler, IPointerExitHandler
         }
     }
 
+    // Creazione raycast di default
     protected RaycastHit2D[] RangeRaycast()
     {
         return Physics2D.CircleCastAll(
@@ -95,12 +96,14 @@ public class Tower : Entity, IPointerEnterHandler, IPointerExitHandler
             enemyMask);
     }
 
+    // Mostra range e vita
     public void OnPointerEnter(PointerEventData eventData)
     {
         lr.enabled = true;
         healthBarCanvasGroup.alpha = 1.0f;
     }
 
+    // Nasconde range e vita
     public void OnPointerExit(PointerEventData eventData)
     {
         lr.enabled = false;

@@ -20,6 +20,7 @@ public class Cannon : MonoBehaviour
             transform.rotation = Quaternion.RotateTowards(
                 transform.rotation, 
                 targetRotation, 
+                // Serve deltaTime
                 rotationSpeed * Time.deltaTime
                 );
         }
